@@ -1,0 +1,3211 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="template_files/libs/clipboard/clipboard.min.js"></script>
+<script src="template_files/libs/quarto-html/tabby.min.js"></script>
+<script src="template_files/libs/quarto-html/popper.min.js"></script>
+<script src="template_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="template_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="template_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="template_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <meta name="author" content="Your Name">
+  <meta name="dcterms.date" content="2026-08-23">
+  <title>Presentation Title</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="template_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="template_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="template_files/libs/revealjs/dist/theme/quarto-2abc1c5b7b5c7eecd6137558e106e4c3.css">
+  <link rel="stylesheet" href="slides.css">
+  <link href="template_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="template_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="template_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="template_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="template_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="template_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Presentation Title</h1>
+  <p class="subtitle">Presentation Subtitle</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Your Name
+</div>
+        <p class="quarto-title-affiliation">
+            Your Institution
+          </p>
+    </div>
+</div>
+
+  <p class="date">2026-08-23</p>
+</section>
+<section id="目录" class="slide level2 agenda-slide">
+<h2>目录</h2>
+<div class="slide-source-marker" data-source-line="39">
+
+</div>
+<ol type="1">
+<li><a href="#/chapter-1"><strong>研究问题与路线</strong></a> — 常曲率时空为何仍能留下有限记忆？</li>
+<li><a href="#/chapter-2"><strong>AdS<span class="math inline">\(_2\)</span> 几何字典</strong></a> — 坐标片、时间生成元与物理边界时间</li>
+<li><a href="#/chapter-3"><strong>边界作用量与边界模</strong></a> — GHY 项、球对称约化与重参数化</li>
+<li><a href="#/chapter-4"><strong>MMSS 的精确射影记忆</strong></a> — Schwarzian 约束、线性散射与三种共轭类型</li>
+<li><a href="#/chapter-5"><strong>可观测量与重建</strong></a> — 固定 dilaton 调节器、边界读数与通道层析</li>
+<li><a href="#/chapter-6"><strong>互动练习与展示组件</strong></a> — 从概念辨析到三通道重建</li>
+<li><a href="#/chapter-7"><strong>多脉冲、总结与展望</strong></a> — 非交换复合、方形脉冲与最终结论</li>
+</ol>
+<div class="agenda-note">
+备份推导与代表性操作映射置于文末附录。
+</div>
+<aside class="notes">
+<p>本报告分为七个单栏章节。第三章集中解释边界项为何具有“体作用量中曲率耦合函数乘以外曲率”的形式。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="chapter-1" class="slide level2 chapter-slide chapter-style-pill">
+<h2><span class="chapter-title-badge">CHAPTER 01</span><span class="chapter-title-name">研究问题与路线</span></h2>
+<div class="slide-source-marker" data-source-line="55">
+
+</div>
+<h3 id="常曲率几何如何保存有限的脉冲历史">常曲率几何如何保存有限的脉冲历史？</h3>
+<p>从二维引力记忆的核心悖论出发，建立 “物质脉冲—线性散射—射影映射—边界观测”的整条逻辑链。</p>
+<aside class="notes">
+<p>本章提出问题并给出全报告路线图。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-puzzle-constant-curvature-nontrivial-memory" class="slide level2">
+<h2>The puzzle: constant curvature, nontrivial memory</h2>
+<div class="slide-source-marker" data-source-line="66">
+
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p>After a localized chiral pulse:</p>
+<ul>
+<li>the scalar flux vanishes again;</li>
+<li>the metric remains locally constant-curvature;</li>
+<li>there are no transverse detector arms in two dimensions.</li>
+</ul>
+</div><div class="column" style="width:52%;">
+<blockquote>
+<p>What finite geometric information can still distinguish the early and late vacuum regions?</p>
+</blockquote>
+<div class="fragment fade-up">
+<p><strong>Answer:</strong> their relative projective frame is changed by an element of <span class="math inline">\(\mathbf{PSL}(2,\mathbb R)\)</span>.</p>
+</div>
+</div></div>
+<aside class="notes">
+<p>Opening tension: the effect is relational. It is not four-dimensional transverse displacement memory.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="one-pulse-connects-five-equivalent-descriptions" class="slide level2">
+<h2>One pulse connects five equivalent descriptions</h2>
+<div class="slide-source-marker" data-source-line="101">
+
+</div>
+<div class="equation-focus">
+<p><span class="math display">\[
+f(x^+)
+\;\longrightarrow\;
+U(x^+)=\frac{\kappa}{4}[f'(x^+)]^2
+\;\longrightarrow\;
+\psi''-U\psi=0
+\;\longrightarrow\;
+M
+\;\longrightarrow\;
+\bigl(v_\partial,\mathcal R_m\bigr).
+\]</span></p>
+</div>
+<div class="fragment">
+<ul>
+<li><strong>Matter:</strong> a localized left-moving scalar profile</li>
+<li><strong>Scattering:</strong> a zero-energy linear problem</li>
+<li><strong>Memory:</strong> a finite transfer matrix</li>
+<li><strong>Observable:</strong> a boundary relation and a regulated interval ratio</li>
+</ul>
+</div>
+<aside class="notes">
+<p>This is the roadmap for the entire talk. Each arrow is derived from the exact field equations.</p>
+<p>[Sources] projectiveMemory2D.tex, Eq. (1.1) and abstract.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="chapter-2" class="slide level2 chapter-slide chapter-style-pill">
+<h2><span class="chapter-title-badge">CHAPTER 02</span><span class="chapter-title-name">AdS<span class="math inline">\(_2\)</span> 几何字典</span></h2>
+<div class="slide-source-marker" data-source-line="134">
+
+</div>
+<h3 id="同一常曲率时空不同坐标片与不同时间选择">同一常曲率时空，不同坐标片与不同时间选择</h3>
+<p>区分局部几何、坐标覆盖和时间生成元，避免把 Poincaré、global 与 Rindler 表示误认为不同的二维时空。</p>
+<aside class="notes">
+<p>本章建立后续讨论所需的 AdS2 坐标与群论语言。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="pure-ads_2同一几何的多种观察方式" class="slide level2">
+<h2>Pure AdS<span class="math inline">\(_2\)</span>：同一几何的多种“观察方式”</h2>
+<div class="slide-source-marker" data-source-line="145">
+
+</div>
+<div class="keyline">
+<p>Maldacena–Stanford–Yang 列出的不是几种不同的 AdS<span class="math inline">\(_2\)</span>，而是同一常负曲率时空的不同坐标覆盖与不同时间选择。</p>
+</div>
+<p><span class="math display">\[
+R=-2
+\]</span></p>
+<p>理解坐标差异时，始终分清三层：</p>
+<ol type="1">
+<li><strong>局部几何：</strong>曲率完全相同；</li>
+<li><strong>坐标与时间：</strong>覆盖范围、视界和 Hamiltonian 不同；</li>
+<li><strong>完整引力解：</strong>边界条件与 dilaton 才赋予温度、质量和熵物理意义。</li>
+</ol>
+<aside class="notes">
+<p>本节的主线是“局部相同、全局覆盖不同、物理边界选择不同”。不要把坐标视界误认为曲率奇点，也不要把度规的坐标等价误认为完整 JT 解等价。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1, Eqs. (2.1)–(2.2).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="四种表示各自回答不同的问题" class="slide level2">
+<h2>四种表示各自回答不同的问题</h2>
+<div class="slide-source-marker" data-source-line="169">
+
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>表示</th>
+<th>覆盖范围</th>
+<th>显式结构</th>
+<th>最适合的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>global <span class="math inline">\((\nu,\sigma)\)</span></td>
+<td>完整 universal cover</td>
+<td>两条边界、完整因果结构</td>
+<td>光线能到哪里？patch 位于何处？</td>
+</tr>
+<tr class="even">
+<td>Poincaré <span class="math inline">\((\hat t,z)\)</span></td>
+<td>一个菱形 patch</td>
+<td>单侧边界、Poincaré 视界</td>
+<td>零温相关函数、边界重参数化</td>
+</tr>
+<tr class="odd">
+<td>Rindler <span class="math inline">\((\hat\tau,\rho)\)</span></td>
+<td>一个外部楔形区</td>
+<td>Killing 视界、热时间</td>
+<td>黑洞外部、有限温和近视界物理</td>
+</tr>
+<tr class="even">
+<td>embedding <span class="math inline">\(Y^A\)</span></td>
+<td>坐标无关</td>
+<td>线性的 <span class="math inline">\(SO(2,1)\)</span> 作用</td>
+<td><span class="math inline">\(SL(2,\mathbb R)\)</span>、dilaton 与守恒荷</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment fade-up">
+<p><strong>一句话：</strong>global 看全局，Poincaré 做边界计算，Rindler 看视界与温度，embedding 看对称性。</p>
+</div>
+<aside class="notes">
+<p>这里的“单侧边界”是指一个 Poincaré patch 接触到的一段渐近边界；完整 global AdS2 有左右两条类时边界。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1 and Fig. 1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="同一张-ads_2不同坐标只看到不同区域" class="slide level2">
+<h2>同一张 AdS<span class="math inline">\(_2\)</span>，不同坐标只看到不同区域</h2>
+<div class="slide-source-marker" data-source-line="190">
+
+</div>
+
+<img data-src="assets/figures/msy_ads2_coordinate_patches.png" class="centered-figure r-stretch" style="width:96.0%" alt="MSY 论文中的 Euclidean AdS2、global AdS2、Poincaré patch 与 Rindler wedges"><div class="small-note">
+<p>黄色：Poincaré patch；红色：Rindler patch。patch 的边缘是坐标视界，不是曲率奇点。</p>
+</div>
+<aside class="notes">
+<p>图 (a) 是欧氏双曲圆盘；(b)(c) 把 Poincaré 和 Rindler 区域放进 global 条带；(d) 表示一对一般的 Rindler wedges。不同放置方式由 SL(2,R) 等距变换联系。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Fig. 1. Image reproduced from the locally downloaded TeX source bundle.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="欧氏-ads_2上半平面与双曲圆盘覆盖同一空间" class="slide level2">
+<h2>欧氏 AdS<span class="math inline">\(_2\)</span>：上半平面与双曲圆盘覆盖同一空间</h2>
+<div class="slide-source-marker" data-source-line="206">
+
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><strong>Poincaré 上半平面</strong></p>
+<p><span class="math display">\[
+ds^2=\frac{dt^2+dz^2}{z^2},
+\qquad z&gt;0, t\in\mathbb R.
+\]</span></p>
+<ul>
+<li>边界在 <span class="math inline">\(z=0\)</span></li>
+<li>便于设置 <span class="math inline">\(z=\epsilon\)</span> 截断</li>
+<li>便于写边界相关函数与 <span class="math inline">\(t(u)\)</span></li>
+</ul>
+</div><div class="column" style="width:52%;">
+<p><strong>双曲极坐标</strong></p>
+<p><span class="math display">\[
+ds^2=d\rho^2+\sinh^2\rho\,d\tau^2,
+\qquad \tau\sim\tau+2\pi.
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\rho=0\)</span> 是圆盘中心</li>
+<li><span class="math inline">\(\rho\to\infty\)</span> 是边界圆</li>
+<li>热周期与绕数变得显式</li>
+</ul>
+</div></div>
+<div class="equation-focus">
+<p><span class="math display">\[
+t=\tan\frac{\tau}{2}
+\qquad (\rho\to\infty)
+\]</span></p>
+</div>
+<aside class="notes">
+<p>欧氏情况下两套坐标都覆盖整个双曲空间；区别是边界被表示为“实轴加无穷远点”还是一个圆。边界映射 t=tan(tau/2) 把圆去掉一点后展开为实轴。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Secs. 2.1 and 3.1, Eqs. (2.1) and (3.16).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="global-坐标把完整因果结构展开成条带" class="slide level2">
+<h2>global 坐标把完整因果结构展开成条带</h2>
+<div class="slide-source-marker" data-source-line="257">
+
+</div>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><span class="math display">\[
+ds^2=\frac{-d\nu^2+d\sigma^2}{\sin^2\sigma},
+\qquad 0&lt;\sigma&lt;\pi,\quad \nu\in\mathbb R.
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\sigma=0\)</span> 与 <span class="math inline">\(\sigma=\pi\)</span>：两条渐近边界</li>
+<li>去掉共形因子后是平直条带</li>
+<li>光线满足 <span class="math inline">\(d\nu=\pm d\sigma\)</span></li>
+<li><span class="math inline">\(\nu\in\mathbb R\)</span> 表示取 universal cover</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="equation-focus">
+<p><span class="math display">\[
+ds^2\sim-d\nu^2+d\sigma^2
+\]</span></p>
+</div>
+<p>global 坐标适合判断：</p>
+<ul>
+<li>Poincaré patch 在完整时空的哪里？</li>
+<li>Rindler 视界后面还有什么区域？</li>
+<li>一条粒子轨迹是否离开某个 patch？</li>
+</ul>
+</div></div>
+<aside class="notes">
+<p>global 坐标的价值主要是因果结构，而不是让 Schwarzian 计算最简。取 universal cover 是为了展开原始嵌入双曲面的周期时间，避免闭合类时曲线。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1, Eq. (2.1).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="poincaré-坐标只覆盖-global-ads_2-的一个菱形区" class="slide level2">
+<h2>Poincaré 坐标只覆盖 global AdS<span class="math inline">\(_2\)</span> 的一个菱形区</h2>
+<div class="slide-source-marker" data-source-line="301">
+
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><span class="math display">\[
+ds^2=\frac{-d\hat t^{\,2}+dz^2}{z^2},
+\qquad z&gt;0.
+\]</span></p>
+<ul>
+<li><span class="math inline">\(z=0\)</span>：渐近边界</li>
+<li><span class="math inline">\(z\to\infty\)</span>：Poincaré 视界</li>
+<li><span class="math inline">\(\partial_{\hat t}\)</span>：Poincaré Hamiltonian</li>
+<li>欧氏时间不强制周期，因此自然描述零温极限</li>
+</ul>
+</div><div class="column" style="width:52%;">
+<p>与 global 坐标的关系：</p>
+<p><span class="math display">\[
+\hat t=\frac{\sin\nu}{\cos\nu+\cos\sigma},
+\qquad
+z=\frac{\sin\sigma}{\cos\nu+\cos\sigma}.
+\]</span></p>
+<p>只有</p>
+<p><span class="math display">\[
+\cos\nu+\cos\sigma&gt;0
+\]</span></p>
+<p>的菱形区域被覆盖。</p>
+</div></div>
+<aside class="notes">
+<p>z 到无穷远并不意味着曲率发散；R 始终等于 -2。称它“零温坐标”是相对于 Poincaré 时间生成元和相应真空而言，并不是局部几何测出了零温。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1; coordinate transformation obtained from the standard AdS2 embedding used in Eq. (2.2).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rindler-坐标把一个-ads_2-楔形区写成黑洞外部" class="slide level2">
+<h2>Rindler 坐标把一个 AdS<span class="math inline">\(_2\)</span> 楔形区写成黑洞外部</h2>
+<div class="slide-source-marker" data-source-line="347">
+
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><span class="math display">\[
+ds^2=d\rho^2-\sinh^2\rho\,d\hat\tau^2.
+\]</span></p>
+<p>令 <span class="math inline">\(r=\cosh\rho\)</span>，则</p>
+<p><span class="math display">\[
+ds^2=\frac{dr^2}{r^2-1}-(r^2-1)d\hat\tau^2.
+\]</span></p>
+<p>因此 <span class="math inline">\(r=1\)</span>，即 <span class="math inline">\(\rho=0\)</span>，是 Killing 视界。</p>
+</div><div class="column" style="width:52%;">
+<p>它与 Poincaré patch 的关系为</p>
+<p><span class="math display">\[
+z=\frac{1}{\cosh\rho+\sinh\rho\cosh\hat\tau},
+\]</span></p>
+<p><span class="math display">\[
+\hat t=\frac{\sinh\rho\sinh\hat\tau}
+{\cosh\rho+\sinh\rho\cosh\hat\tau}.
+\]</span></p>
+<p>在边界：</p>
+<p><span class="math display">\[
+\boxed{\hat t=\tanh\frac{\hat\tau}{2}},
+\qquad -1&lt;\hat t&lt;1.
+\]</span></p>
+</div></div>
+<aside class="notes">
+<p>Rindler 时间从负无穷到正无穷，只对应 Poincaré 边界上的有限区间，这直接显示它只覆盖一个楔形区。rho=0 是坐标/Killing 视界而非曲率奇点。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1 and Fig. 1; transformations obtained from the embedding parametrizations.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="有限温来自时间周期与视界正则性而不是曲率变化" class="slide level2">
+<h2>有限温来自时间周期与视界正则性，而不是曲率变化</h2>
+<div class="slide-source-marker" data-source-line="397">
+
+</div>
+<p>Euclidean continuation <span class="math inline">\(\hat\tau=-i\tau\)</span> 后，视界附近</p>
+<p><span class="math display">\[
+ds^2=d\rho^2+\sinh^2\rho\,d\tau^2
+\simeq d\rho^2+\rho^2d\tau^2.
+\]</span></p>
+<p>为了使 <span class="math inline">\(\rho=0\)</span> 没有锥形奇点，必须有</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+\tau\sim\tau+2\pi.
+\]</span></p>
+</div>
+<p>若物理边界时间 <span class="math inline">\(u\sim u+\beta\)</span>，取</p>
+<p><span class="math display">\[
+\tau=\frac{2\pi}{\beta}u,
+\qquad T=\frac1\beta.
+\]</span></p>
+<div class="fragment fade-up">
+<p>所以温度由 <strong>Rindler 时间选择 + Killing 视界 + Euclidean 周期 + 物理边界时钟</strong> 共同定义。</p>
+</div>
+<aside class="notes">
+<p>这与平直时空中的 Unruh/Rindler 现象同构：同一个局部几何，相对于不同 Hamiltonian 可以有不同真空和热解释。在完整 JT 解中，dilaton 和边界条件进一步把这套选择变成有质量、熵和温度的黑洞物理。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Secs. 2.1 and 3.1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="零温与有限温只是坐标变换只在度规层面成立" class="slide level2">
+<h2>“零温与有限温只是坐标变换”只在度规层面成立</h2>
+<div class="slide-source-marker" data-source-line="435">
+
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>比较层次</th>
+<th>Poincaré 与 Rindler 的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>局部度规</td>
+<td>都有 <span class="math inline">\(R=-2\)</span>，可由坐标变换联系</td>
+</tr>
+<tr class="even">
+<td>覆盖区域</td>
+<td>Poincaré patch 与 Rindler wedge 不同</td>
+</tr>
+<tr class="odd">
+<td>时间生成元</td>
+<td><span class="math inline">\(\partial_{\hat t}\)</span> 与 <span class="math inline">\(\partial_{\hat\tau}\)</span> 是不同的 <span class="math inline">\(SL(2,\mathbb R)\)</span> 生成元</td>
+</tr>
+<tr class="even">
+<td>量子态</td>
+<td>对一个时间定义的真空，对另一个时间可表现为热态</td>
+</tr>
+<tr class="odd">
+<td>JT 完整解</td>
+<td>dilaton、截断边界和物理时钟可区分质量、熵与温度</td>
+</tr>
+</tbody>
+</table>
+<div class="keyline">
+<ul>
+<li>相同的 <span class="math inline">\(AdS_2\)</span>度规 <span class="math inline">\(\quad\not \Rightarrow \quad\)</span> 相同的完整 JT 引力解.</li>
+</ul>
+</div>
+<aside class="notes">
+<p>这页用于避免两个相反误区：既不能把有限温解释成曲率改变，也不能因为度规可坐标变换就说黑洞热力学全是假的。物理差异储存在 dilaton、边界条件、状态和 Hamiltonian 选择中。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Secs. 2.1–3.1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="embedding-表示把坐标变换化为线性的-so21-作用" class="slide level2">
+<h2>embedding 表示把坐标变换化为线性的 <span class="math inline">\(SO(2,1)\)</span> 作用</h2>
+<div class="slide-source-marker" data-source-line="459">
+
+</div>
+<p>AdS<span class="math inline">\(_2\)</span> 是 <span class="math inline">\(\mathbb R^{2,1}\)</span> 中的双曲面：</p>
+<p><span class="math display">\[
+-Y_{-1}^2-Y_0^2+Y_1^2=-1,
+\qquad
+ds^2=-dY_{-1}^2-dY_0^2+dY_1^2.
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>global 参数化</strong></p>
+<p><span class="math display">\[
+Y_{-1}=\frac{\cos\nu}{\sin\sigma},
+\quad
+Y_0=\frac{\sin\nu}{\sin\sigma},
+\quad
+Y_1=\cot\sigma.
+\]</span></p>
+</div><div class="column" style="width:50%;">
+<p><strong>Rindler 参数化</strong></p>
+<p><span class="math display">\[
+Y_{-1}=\cosh\rho,
+\quad
+Y_0=\sinh\rho\sinh\hat\tau,
+\quad
+Y_1=\sinh\rho\cosh\hat\tau.
+\]</span></p>
+</div></div>
+<div class="fragment">
+<p><span class="math inline">\(SO(2,1)\simeq PSL(2,\mathbb R)\)</span> 线性作用于 <span class="math inline">\(Y^A\)</span>；JT dilaton 解也可写成 <span class="math inline">\(\phi=Z\!\cdot\!Y\)</span>。</p>
+</div>
+<aside class="notes">
+<p>embedding 方法不是为了让边界相关函数最简，而是为了把等距变换、不同坐标参数化、dilaton 解和 SL(2,R) 守恒荷统一起来。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Eqs. (2.2) and (3.3).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="三种时间对应三类-sl2mathbb-r-生成元" class="slide level2">
+<h2>三种时间对应三类 <span class="math inline">\(SL(2,\mathbb R)\)</span> 生成元</h2>
+<div class="slide-source-marker" data-source-line="513">
+
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>时间流</th>
+<th>共轭类型</th>
+<th>直观作用</th>
+<th>几何表现</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>global <span class="math inline">\(\partial_\nu\)</span></td>
+<td>elliptic</td>
+<td>嵌入空间中的旋转型流</td>
+<td>完整 global 时间，无 Rindler 视界</td>
+</tr>
+<tr class="even">
+<td>Poincaré <span class="math inline">\(\partial_{\hat t}\)</span></td>
+<td>parabolic</td>
+<td>边界实线上的平移</td>
+<td>退化的 Poincaré 视界</td>
+</tr>
+<tr class="odd">
+<td>Rindler <span class="math inline">\(\partial_{\hat\tau}\)</span></td>
+<td>hyperbolic</td>
+<td>Lorentz boost 型流</td>
+<td>一对 wedges 与 bifurcate horizon</td>
+</tr>
+</tbody>
+</table>
+<div class="equation-focus">
+<p><span class="math display">\[
+\text{坐标选择}
+\quad\Longleftrightarrow\quad
+\text{选定一个 }SL(2,\mathbb R)\text{ 生成元作为 Hamiltonian}.
+\]</span></p>
+</div>
+<div class="fragment fade-up">
+<p>这与射影记忆的 elliptic/parabolic/hyperbolic 分类共享同一群论骨架，但分类对象不同。</p>
+</div>
+<aside class="notes">
+<p>这里分类的是 Killing 时间生成元；射影记忆中分类的是早晚仿射 frame 之间的 transfer matrix。二者使用同一 PSL(2,R) 共轭分类，却不能直接解释为同一个物理量。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1; standard classification of one-parameter subgroups of PSL(2,R).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="物理边界时间-u-与-ads-坐标时间-t-不是同一个量" class="slide level2">
+<h2>物理边界时间 <span class="math inline">\(u\)</span> 与 AdS 坐标时间 <span class="math inline">\(t\)</span> 不是同一个量</h2>
+<div class="slide-source-marker" data-source-line="543">
+
+</div>
+<p>在 Euclidean Poincaré 坐标中，截断边界是一条曲线</p>
+<p><span class="math display">\[
+(t(u),z(u)).
+\]</span></p>
+<p>固定边界诱导度规</p>
+<p><span class="math display">\[
+g_{uu}=\frac{t'(u)^2+z'(u)^2}{z(u)^2}
+=\frac1{\epsilon^2}
+\]</span></p>
+<p>给出</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+z(u)=\epsilon t'(u)+O(\!\epsilon^3).
+\]</span></p>
+</div>
+<ul>
+<li><span class="math inline">\(u\)</span>：UV 理论使用的物理边界时钟；</li>
+<li><span class="math inline">\(t\)</span>：Poincaré 边界坐标；</li>
+<li><span class="math inline">\(t(u)\)</span>：物理边界嵌入 AdS<span class="math inline">\(_2\)</span> 的方式。</li>
+</ul>
+<aside class="notes">
+<p>改变 t(u) 不只是给同一条边界重新标号；在固定 u 和固定诱导度规后，它改变从完整 AdS2 中切出哪一块区域，因此物质相关函数也会改变。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.2, Eq. (2.4).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="chapter-3" class="slide level2 chapter-slide chapter-style-pill">
+<h2><span class="chapter-title-badge">CHAPTER 03</span><span class="chapter-title-name">边界作用量与边界模</span></h2>
+<div class="slide-source-marker" data-source-line="578">
+
+</div>
+<h3 id="从良定变分原理到边界重参数化动力学">从良定变分原理到边界重参数化动力学</h3>
+<p>本章首先推导 <span class="math inline">\(\Phi^2K\)</span> 边界项的结构与系数， 再说明 pure/nearly AdS<span class="math inline">\(_2\)</span> 的边界模，并辨析其与 MMSS Schwarzian 约束的关系。</p>
+<aside class="notes">
+<p>边界项是本章的主线：先从变分原理和球对称约化解释 GHY 项，再转向边界重参数化。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="phi2k-is-fixed-by-the-bulk-curvature-coupling" class="slide level2">
+<h2><span class="math inline">\(\Phi^2K\)</span> is fixed by the bulk curvature coupling</h2>
+<div class="slide-source-marker" data-source-line="589">
+
+</div>
+<p>Suppose the reduced two-dimensional action contains</p>
+<p><span class="math display">\[
+I_{\rm bulk}
+=\frac{1}{16\pi G}
+\int_{\mathcal M}d^2x\,\sqrt{-g}\,
+\Phi^2 R+\cdots.
+\]</span></p>
+<p>Varying <span class="math inline">\(R\)</span> produces an unwanted boundary term containing</p>
+<p><span class="math display">\[
+\Phi^2\,n^\mu\nabla_\mu\delta g_{\alpha\beta}.
+\]</span></p>
+<p>The generalized Gibbons–Hawking–York term is therefore</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+I_{\rm GHY}
+=\frac{1}{8\pi G}
+\int_{\partial\mathcal M}dt\,
+\sqrt{-\gamma}\,\Phi^2K.
+\]</span></p>
+</div>
+<div class="fragment fade-up">
+<p><strong>Rule:</strong> the function multiplying <span class="math inline">\(K\)</span> at the boundary is the same function multiplying <span class="math inline">\(R\)</span> in the bulk.</p>
+</div>
+<aside class="notes">
+<p>The relative factor of two is the standard Einstein–Hilbert/GHY factor: a bulk coefficient <span class="math inline">\(1/(16\pi G)\)</span> requires a boundary coefficient <span class="math inline">\(1/(8\pi G)\)</span>. The overall sign depends on signature, normal orientation, and the convention for <span class="math inline">\(K\)</span>.</p>
+<p>[Sources] Standard Gibbons–Hawking–York variational principle; spherical reduction of the Einstein–Hilbert action.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-boundary-term-removes-normal-derivatives-of-delta-g" class="slide level2">
+<h2>The boundary term removes normal derivatives of <span class="math inline">\(\delta g\)</span></h2>
+<div class="slide-source-marker" data-source-line="635">
+
+</div>
+<p>Without <span class="math inline">\(I_{\rm GHY}\)</span>, fixing the induced metric</p>
+<p><span class="math display">\[
+\delta\gamma_{tt}=0
+\]</span></p>
+<p>does <strong>not</strong> fix its normal derivative. The bulk variation still contains</p>
+<p><span class="math display">\[
+n\!\cdot\!\nabla\,\delta\gamma_{tt}.
+\]</span></p>
+<p>After adding the GHY term:</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+\delta I_{\rm on\text{-}shell}
+=
+\int_{\partial\mathcal M}dt
+\left(
+\pi^{tt}\delta\gamma_{tt}
++\pi_\Phi\delta\Phi
+\right).
+\]</span></p>
+</div>
+<p>Dirichlet data</p>
+<p><span class="math display">\[
+\delta\gamma_{tt}=0,
+\qquad
+\delta\Phi=0
+\]</span></p>
+<p>then give a well-posed variational principle.</p>
+<aside class="notes">
+<p>The GHY term solves the metric second-derivative problem. It does not by itself decide whether the dilaton is Dirichlet, Neumann, or dynamical at the boundary; changing that choice may require a Legendre transform or an edge-mode completion.</p>
+<p>[Sources] Standard variation of a dilaton-curvature action <span class="math inline">\(\int\sqrt{-g}\,F(\Phi)R\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="phi2-is-the-transverse-area-in-spherical-reduction" class="slide level2">
+<h2><span class="math inline">\(\Phi^2\)</span> is the transverse area in spherical reduction</h2>
+<div class="slide-source-marker" data-source-line="685">
+
+</div>
+<p>For a four-dimensional spherically symmetric geometry,</p>
+<p><span class="math display">\[
+ds_4^2
+=g_{ab}(x)dx^a dx^b
++\Phi^2(x)d\Omega_2^2.
+\]</span></p>
+<p>On the boundary, the measure and extrinsic curvature decompose as</p>
+<p><span class="math display">\[
+\sqrt{|h_4|}
+=\sqrt{|\gamma|}\,
+\Phi^2\sin\theta,
+\qquad
+K_4
+=K_2
++2\,\frac{n\!\cdot\!\partial\Phi}{\Phi}.
+\]</span></p>
+<p>Thus <span class="math inline">\(4\pi\Phi^2\)</span> is the area of the transverse sphere.</p>
+<p>The <span class="math inline">\(n\!\cdot\!\partial\Phi\)</span> term cancels the boundary term generated when the reduced bulk action is integrated by parts.</p>
+<div class="keyline">
+<p>After integrating over <span class="math inline">\(S^2\)</span>, the surviving geometric term is <span class="math inline">\(\sqrt{|\gamma|}\,\Phi^2K_2\)</span>.</p>
+</div>
+<aside class="notes">
+<p>The angular factor <span class="math inline">\(4\pi\)</span> is conventionally absorbed into the effective two-dimensional Newton constant. If one defines the two-dimensional dilaton as <span class="math inline">\(\phi=\Phi^2\)</span>, the same term is simply <span class="math inline">\(\int\sqrt{|\gamma|}\,
+\phi K\)</span>.</p>
+<p>[Sources] Spherical reduction of the four-dimensional Einstein–Hilbert and GHY actions.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="each-factor-has-a-distinct-geometric-job" class="slide level2">
+<h2>Each factor has a distinct geometric job</h2>
+<div class="slide-source-marker" data-source-line="729">
+
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Factor</th>
+<th>Meaning</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\sqrt{-\gamma}\,dt\)</span></td>
+<td>proper-time measure on a timelike boundary</td>
+<td>reparametrization-invariant integration</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\Phi^2\)</span></td>
+<td>transverse area, or the dilaton coupling to <span class="math inline">\(R\)</span></td>
+<td>effective gravitational strength</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(K\)</span></td>
+<td>extrinsic curvature of the boundary curve</td>
+<td>how the cutoff is embedded in the bulk</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment fade-up">
+<p>For a spacelike boundary, use <span class="math inline">\(\sqrt{\gamma}\)</span>; a convention-independent notation is <span class="math inline">\(\sqrt{|\gamma|}\)</span>.</p>
+</div>
+<div class="keyline">
+<p>The overall sign still depends on the outward normal and on whether <span class="math inline">\(K=\nabla_\mu n^\mu\)</span> or <span class="math inline">\(K=-\nabla_\mu n^\mu\)</span>.</p>
+</div>
+<aside class="notes">
+<p>This slide separates the origin of the three factors. The minus sign inside <span class="math inline">\(\sqrt{-\gamma}\)</span> is not an extra dynamical assumption; it only reflects that the displayed boundary is timelike.</p>
+<p>[Sources] Standard induced-metric and extrinsic-curvature conventions.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ghy-and-counterterms-solve-different-problems" class="slide level2">
+<h2>GHY and counterterms solve different problems</h2>
+<div class="slide-source-marker" data-source-line="759">
+
+</div>
+<p><strong>GHY term</strong></p>
+<p><span class="math display">\[
+I_{\rm GHY}
+\propto
+\int\sqrt{|\gamma|}\,\Phi^2K
+\]</span></p>
+<ul>
+<li>cancels <span class="math inline">\(n\!\cdot\!\nabla\delta g\)</span>;</li>
+<li>makes Dirichlet variation well posed;</li>
+<li>is fixed by the bulk <span class="math inline">\(R\)</span> coupling.</li>
+</ul>
+</section>
+<section id="ghy-and-counterterms-solve-different-problems-1" class="slide level2">
+<h2>GHY and counterterms solve different problems</h2>
+<div class="slide-source-marker" data-source-line="773">
+
+</div>
+<p><strong>Local counterterm</strong></p>
+<p><span class="math display">\[
+I_{\rm ct}
+\propto
+-\int\sqrt{|\gamma|}\,
+\mathcal W(\Phi)
+\]</span></p>
+<ul>
+<li>removes cutoff divergences;</li>
+<li>defines finite on-shell action and charges;</li>
+<li>depends on asymptotics and renormalization scheme.</li>
+</ul>
+<div class="keyline">
+<p>Both live on the boundary, but they are not interchangeable.</p>
+</div>
+<aside class="notes">
+<p>The GHY term is required before holographic renormalization. Counterterms are then added to make the regulated on-shell action and canonical data finite.</p>
+<p>[Sources] Standard gravitational variational principle and holographic renormalization.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-mmss-boundary-coefficient-follows-the-same-rule" class="slide level2">
+<h2>The MMSS boundary coefficient follows the same rule</h2>
+<div class="slide-source-marker" data-source-line="803">
+
+</div>
+<p>The MMSS normalization used later in this talk is</p>
+<p><span class="math display">\[
+I_{\rm MMSS}
+\supset
+\frac1\kappa
+\int_{\mathcal M}d^2x\sqrt{-g}\,
+\varphi R.
+\]</span></p>
+<p>Therefore the corresponding generalized GHY term is</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+I_{\rm GHY}^{\rm MMSS}
+=
+\frac{2}{\kappa}
+\int_{\partial\mathcal M}
+\sqrt{|\gamma|}\,
+\varphi K,
+\]</span></p>
+</div>
+<p>up to the chosen normal-orientation sign.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Convention</th>
+<th>Bulk coupling</th>
+<th>Boundary coupling</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>spherical radius</td>
+<td><span class="math inline">\(\Phi^2R/(16\pi G)\)</span></td>
+<td><span class="math inline">\(\Phi^2K/(8\pi G)\)</span></td>
+</tr>
+<tr class="even">
+<td>area dilaton <span class="math inline">\(\phi=\Phi^2\)</span></td>
+<td><span class="math inline">\(\phi R/(16\pi G)\)</span></td>
+<td><span class="math inline">\(\phi K/(8\pi G)\)</span></td>
+</tr>
+<tr class="odd">
+<td>present MMSS normalization</td>
+<td><span class="math inline">\(\varphi R/\kappa\)</span></td>
+<td><span class="math inline">\(2\varphi K/\kappa\)</span></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>One should not copy the numerical coefficient of the spherical-reduction formula directly into MMSS. First read off the function and normalization multiplying <span class="math inline">\(R\)</span> in the bulk, then double that coefficient in the GHY term. Additional counterterms are still required for a finite asymptotic action.</p>
+<p>[Sources] projectiveMemory2D.tex, MMSS action and boundary-action research notes; generalized dilaton-gravity GHY prescription.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="pure-ads_2-的边界零模是-mathrmdiffsl2mathbb-r" class="slide level2">
+<h2>pure AdS<span class="math inline">\(_2\)</span> 的边界零模是 <span class="math inline">\(\mathrm{Diff}/SL(2,\mathbb R)\)</span></h2>
+<div class="slide-source-marker" data-source-line="848">
+
+</div>
+<p>AdS<span class="math inline">\(_2\)</span> 等距变换在 Poincaré 边界上表现为 Möbius 变换：</p>
+<p><span class="math display">\[
+t(u)\longrightarrow
+\widetilde t(u)=\frac{a\,t(u)+b}{c\,t(u)+d},
+\qquad ad-bc=1.
+\]</span></p>
+<p>它只把整个截断区域作刚性等距移动，因此不产生新物理：</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+\text{边界模式空间}
+=\frac{\mathrm{Diff}}{SL(2,\mathbb R)}.
+\]</span></p>
+</div>
+<p>pure AdS<span class="math inline">\(_2\)</span> 的 Einstein 项是拓扑项；由 Gauss–Bonnet 定理，不同 <span class="math inline">\(t(u)\)</span> 具有相同作用量，所以它们是严格零模。</p>
+<aside class="notes">
+<p>这就是“完整重参数化对称性被 AdS2 背景自发破缺到 SL(2,R)”的几何实现。论文把这些欧氏零模称为 boundary gravitons 或 Goldstone-like modes。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.2, Eqs. (2.5)–(2.6).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="nearly-ads_2-用-schwarzian-提升这些零模" class="slide level2">
+<h2>nearly AdS<span class="math inline">\(_2\)</span> 用 Schwarzian 提升这些零模</h2>
+<div class="slide-source-marker" data-source-line="877">
+
+</div>
+<p>加入 JT dilaton，并固定</p>
+<p><span class="math display">\[
+\phi_b=\frac{\phi_r}{\epsilon},
+\]</span></p>
+<p>原来无作用量的 <span class="math inline">\(t(u)\)</span> 获得显式破缺项</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+I[t]=-\frac{\phi_r}{8\pi G}
+\int du\,\operatorname{Sch}(t,u),
+\]</span></p>
+<p><span class="math display">\[
+\operatorname{Sch}(t,u)
+=\frac{t'''}{t'}-\frac32\left(\frac{t''}{t'}\right)^2.
+\]</span></p>
+</div>
+<p>有限温鞍点来自边界圆与实线的映射：</p>
+<p><span class="math display">\[
+t(u)=\tan\frac{\pi u}{\beta},
+\qquad
+\operatorname{Sch}(t,u)=\frac{2\pi^2}{\beta^2}.
+\]</span></p>
+<aside class="notes">
+<p>pure AdS2 中 t(u) 是严格零模；nearly AdS2/JT 中 dilaton 边界条件显式破缺重参数化对称性，Schwarzian 才成为动力学作用量。后续 MMSS 中的 Schwarzian则来自精确 bulk chiral constraint，来源不同。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 3, Eqs. (3.8)–(3.17).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="对-mmss-射影记忆的启示共享几何语言不照搬-jt-动力学" class="slide level2">
+<h2>对 MMSS 射影记忆的启示：共享几何语言，不照搬 JT 动力学</h2>
+<div class="slide-source-marker" data-source-line="915">
+
+</div>
+<div class="columns">
+<div class="column" style="width:49%;">
+<p><strong>可以直接借用</strong></p>
+<ul>
+<li>常曲率二维几何的坐标 patches</li>
+<li><span class="math inline">\(PSL(2,\mathbb R)\)</span> 的 Möbius 作用</li>
+<li>elliptic/parabolic/hyperbolic 共轭分类</li>
+<li>embedding 与 projective frame 语言</li>
+</ul>
+</div><div class="column" style="width:51%;">
+<p><strong>不能未经推导照搬</strong></p>
+<ul>
+<li>JT 固定-dilaton 边界条件</li>
+<li>Schwarzian 边界 pseudo-Goldstone 作用量</li>
+<li>JT 黑洞质量、熵和热力学公式</li>
+<li>JT 的边界相空间与量子测度</li>
+</ul>
+</div></div>
+<div class="keyline">
+<p>MMSS 的 Schwarzian 是 bulk chiral constraint；JT 的 Schwarzian是边界重参数化有效作用量。</p>
+</div>
+<aside class="notes">
+<p>这页把背景材料接回本报告。两套理论共享 PSL(2,R) 射影结构，但 Schwarzian 的动力学来源、边界变分问题和物理可观测量必须分别推导。</p>
+<p>[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Secs. 2–3; projectiveMemory2D.tex, Secs. 2–3.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="chapter-4" class="slide level2 chapter-slide chapter-style-pill">
+<h2><span class="chapter-title-badge">CHAPTER 04</span><span class="chapter-title-name">MMSS 的精确射影记忆</span></h2>
+<div class="slide-source-marker" data-source-line="955">
+
+</div>
+<h3 id="非线性引力约束如何化为可精确求解的散射问题">非线性引力约束如何化为可精确求解的散射问题？</h3>
+<p>利用 Schwarzian 线性化，把局域物质脉冲编码为 <span class="math inline">\(PSL(2,\mathbb R)\)</span> 转移矩阵，并由矩阵迹区分三种记忆类型。</p>
+<aside class="notes">
+<p>本章进入论文的核心精确解：场方程、Schwarzian、线性散射、转移矩阵和单脉冲相图。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-constant-potential-sector-becomes-integrable" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">The constant-potential sector becomes integrable</h2>
+<div class="slide-source-marker" data-source-line="966">
+
+</div>
+<p>The MMSS action is</p>
+<p><span class="math display">\[
+S=\frac1\kappa\int d^2x\sqrt{-g}\left[
+-\frac12(\nabla\varphi)^2+\varphi R
++\kappa\mathcal L_m\right],
+\qquad
+\mathcal L_m=-\frac12(\nabla\phi)^2-V(\phi).
+\]</span></p>
+<p>After conformal gauge and the residual-gauge choice <span class="math inline">\(\varphi=2A\)</span>:</p>
+<div class="fragment">
+<p><span class="math display">\[
+V(\phi)=V_0
+\quad\Longrightarrow\quad
+\partial_+\partial_-A=\lambda e^{2A},
+\qquad
+\partial_+\partial_-\phi=0,
+\qquad
+\lambda=\frac{\kappa V_0}{8}.
+\]</span></p>
+</div>
+<aside class="notes">
+<p>Emphasize that this is the nonzero constant-potential sector. The scalar is free and chiral, while the metric has constant curvature R=8 lambda.</p>
+<p>[Sources] projectiveMemory2D.tex, Secs. 2.1–2.4.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-constraints-are-two-sourced-schwarzians" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">The constraints are two sourced Schwarzians</h2>
+<div class="slide-source-marker" data-source-line="1000">
+
+</div>
+<p>The general local Liouville solution is</p>
+<p><span class="math display">\[
+e^{2A(x^+,x^-)}
+=\frac1\lambda\,
+\frac{F'(x^+)G'(x^-)}{[1-F(x^+)G(x^-)]^2}.
+\]</span></p>
+<p>With <span class="math inline">\(\phi=f(x^+)+g(x^-)\)</span>, the remaining constraints become</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+\{F,x^+\}=-\frac\kappa2[f'(x^+)]^2,
+\qquad
+\{G,x^-\}=-\frac\kappa2[g'(x^-)]^2.
+\]</span></p>
+</div>
+<div class="fragment fade-up">
+<p>The local curvature is fixed by <span class="math inline">\(V_0\)</span>; the pulse is stored in the <strong>chiral integration data</strong> <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span>.</p>
+</div>
+<aside class="notes">
+<p>The Schwarzian derivative is {F,x}=F’’‘/F’ - 3(F’‘/F’)^2/2. This is where projective geometry enters exactly, not as an effective boundary ansatz.</p>
+<p>[Sources] projectiveMemory2D.tex, Eqs. (2.36), (2.40)–(2.42).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="three-transformations-must-not-be-conflated" class="slide level2">
+<h2>Three transformations must not be conflated</h2>
+<div class="slide-source-marker" data-source-line="1034">
+
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Transformation</th>
+<th>Acts on</th>
+<th>Metric status</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>residual conformal diffeomorphism</td>
+<td><span class="math inline">\(x^\pm\)</span></td>
+<td>same geometry</td>
+<td>coordinate gauge</td>
+</tr>
+<tr class="even">
+<td>independent Möbius maps</td>
+<td><span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span></td>
+<td>generally new solution</td>
+<td>fixed-source freedom</td>
+</tr>
+<tr class="odd">
+<td>paired Möbius map</td>
+<td>correlated <span class="math inline">\((F,G)\)</span></td>
+<td>identical metric</td>
+<td>Liouville redundancy</td>
+</tr>
+<tr class="even">
+<td>common asymptotic frame change</td>
+<td>in/out frames</td>
+<td>same comparison</td>
+<td><span class="math inline">\(M\mapsto SMS^{-1}\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p>Only the <strong>relative</strong> early–late transformation survives once a comparison prescription is fixed.</p>
+</div>
+<aside class="notes">
+<p>This distinction prevents a gauge artifact from being called memory. Independent changes at the two ends change the comparison prescription; a common change only conjugates M.</p>
+<p>[Sources] projectiveMemory2D.tex, Table 1 and surrounding discussion.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-nonlinear-schwarzian-becomes-a-linear-scattering-problem" class="slide level2">
+<h2>A nonlinear Schwarzian becomes a linear scattering problem</h2>
+<div class="slide-source-marker" data-source-line="1055">
+
+</div>
+<p>For a purely left-moving pulse, define</p>
+<p><span class="math display">\[
+U(x^+)=\frac\kappa4[f'(x^+)]^2\ge 0,
+\qquad
+\{F,x^+\}=-2U(x^+).
+\]</span></p>
+<p>If <span class="math inline">\(\psi_0\)</span> and <span class="math inline">\(\psi_1\)</span> solve</p>
+<p><span class="math display">\[
+\psi''-U(x^+)\psi=0,
+\]</span></p>
+<p>then</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+F=\frac{\psi_1}{\psi_0},
+\qquad
+F'=\frac{W}{\psi_0^2},
+\qquad
+\{F,x^+\}=-2\frac{\psi_0''}{\psi_0}=-2U.
+\]</span></p>
+</div>
+<aside class="notes">
+<p>The basis freedom of the two-dimensional solution space becomes the Möbius freedom of F. The free asymptotic solutions are affine rather than plane waves.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 3.2.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-transfer-matrix-is-the-projective-memory" class="slide level2">
+<h2>The transfer matrix is the projective memory</h2>
+<div class="slide-source-marker" data-source-line="1091">
+
+</div>
+<p>For a short-range source,</p>
+<p><span class="math display">\[
+\psi(x^+)\sim C_\pm+D_\pm x^+
+\qquad (x^+\to\pm\infty),
+\]</span></p>
+<p>and the affine coefficients obey</p>
+<p><span class="math display">\[
+\begin{pmatrix}C_+\\D_+\end{pmatrix}
+=M\begin{pmatrix}C_-\\D_-\end{pmatrix},
+\qquad M\in\mathrm{SL}(2,\mathbb R).
+\]</span></p>
+<p>With the incoming calibration <span class="math inline">\(F_{\rm in}=x^+\)</span>,</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+F_{\rm out}(x^+)
+=m_M(x^+)
+=\frac{M_{12}+M_{22}x^+}{M_{11}+M_{21}x^+}.
+\]</span></p>
+</div>
+<p><strong>Framed projective memory:</strong> <span class="math inline">\([M]\in\mathbf{PSL}(2,\mathbb R)\)</span>.</p>
+<aside class="notes">
+<p>The transfer matrix compares two asymptotic affine solution frames. The memory is not the coordinate value of F inside the interaction region.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 3.3.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-trace-determines-three-qualitative-memory-types" class="slide level2">
+<h2>The trace determines three qualitative memory types</h2>
+<div class="slide-source-marker" data-source-line="1128">
+
+</div>
+<div class="columns">
+<div class="column" style="width:42%;">
+<p><span class="math display">\[
+I_{\rm mem}=\frac14(\operatorname{Tr}M)^2.
+\]</span></p>
+<ul>
+<li><span class="math inline">\(I_{\rm mem}&lt;1\)</span>: <strong>elliptic</strong></li>
+<li><span class="math inline">\(I_{\rm mem}=1\)</span>, <span class="math inline">\([M]\ne[I]\)</span>: <strong>parabolic</strong></li>
+<li><span class="math inline">\(I_{\rm mem}&gt;1\)</span>: <strong>hyperbolic</strong></li>
+</ul>
+<p>The types have respectively <strong>0, 1, 2</strong> real fixed directions on <span class="math inline">\(\mathbb{RP}^1\)</span>.</p>
+</div><div class="column" style="width:58%;">
+<p><img data-src="assets/figures/projective_memory_conjugacy_types_v2.png" style="width:100.0%" alt="Elliptic, parabolic, and hyperbolic actions on affine solution data and the projective line"></p>
+</div></div>
+<aside class="notes">
+<p>Iteration in the figure means aligned repeated scattering cells, not time evolution inside one pulse. Hyperbolic memory does not by itself imply a local dynamical instability.</p>
+<p>[Sources] projectiveMemory2D.tex, Secs. 3.3 and 4.6; projective_memory_conjugacy_types_v2.png.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-smooth-arctangent-pulse-is-exactly-solvable" class="slide level2">
+<h2>A smooth arctangent pulse is exactly solvable</h2>
+<div class="slide-source-marker" data-source-line="1160">
+
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><span class="math display">\[
+f(x^+)=q\arctan[\mu(x^+-x_0)],
+\qquad
+z=\mu(x^+-x_0),
+\]</span></p>
+<p><span class="math display">\[
+\alpha=\kappa q^2,
+\qquad
+U=\frac{\alpha\mu^2}{4(1+z^2)^2}.
+\]</span></p>
+<ul>
+<li><span class="math inline">\(q\)</span>: scalar excursion</li>
+<li><span class="math inline">\(\mu^{-1}\)</span>: affine width</li>
+<li><span class="math inline">\(x_0\)</span>: pulse center</li>
+</ul>
+</div><div class="column" style="width:52%;">
+<p><img data-src="assets/figures/FG_combined_two_panel.png" style="width:100.0%" alt="Exact sourced projective coordinate for representative pulse strengths"></p>
+<div class="figure-caption">
+Poles are changes of affine chart on <span class="math inline">\(\mathbb{RP}^1\)</span>, not geometric singularities.
+</div>
+</div></div>
+<aside class="notes">
+<p>The source falls as |z|^{-4}, so the affine scattering data are well defined. The dimensionless conjugacy type depends on alpha, while the integrated affine energy also depends on mu.</p>
+<p>[Sources] projectiveMemory2D.tex, Secs. 4.1–4.3; FG_combined_two_panel.png.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="compactification-turns-the-pulse-into-an-oscillator" class="slide level2">
+<h2>Compactification turns the pulse into an oscillator</h2>
+<div class="slide-source-marker" data-source-line="1200">
+
+</div>
+<p>Use</p>
+<p><span class="math display">\[
+\theta=\arctan z,
+\qquad
+\psi(z)=\sqrt{1+z^2}\,y(\theta),
+\qquad
+-\frac\pi2&lt;\theta&lt;\frac\pi2.
+\]</span></p>
+<p>Then</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+y''(\theta)+\omega^2y(\theta)=0,
+\qquad
+\omega^2=1-\frac\alpha4
+=1-\frac{\kappa(\Delta\phi)^2}{4\pi^2}.
+\]</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">\[
+\begin{array}{ccl}
+\omega^2&gt;0 &amp;\Rightarrow&amp; \text{oscillator},\\
+\omega^2=0 &amp;\Rightarrow&amp; \text{marginal mode},\\
+\omega^2&lt;0 &amp;\Rightarrow&amp; \text{inverted oscillator}.
+\end{array}
+\]</span></p>
+</div>
+<aside class="notes">
+<p>The pulse maps the full affine line to an angular interval of length pi. The critical scalar excursion is |Delta phi|=2 pi/sqrt(kappa).</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 4.3.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-exact-transfer-matrix-crosses-a-sharp-threshold" class="slide level2">
+<h2>The exact transfer matrix crosses a sharp threshold</h2>
+<div class="slide-source-marker" data-source-line="1243">
+
+</div>
+<div class="columns">
+<div class="column" style="width:47%;">
+<p><span class="math display">\[
+M(\omega)=
+\begin{pmatrix}
+-\cos\pi\omega &amp; -\omega\sin\pi\omega\\
+\omega^{-1}\sin\pi\omega &amp; -\cos\pi\omega
+\end{pmatrix},
+\]</span></p>
+<p><span class="math display">\[
+\operatorname{Tr}M=-2\cos(\pi\omega).
+\]</span></p>
+<div class="fragment fade-up">
+<p><span class="math display">\[
+\boxed{
+\begin{array}{ccl}
+0&lt;\alpha&lt;4 &amp;\Rightarrow&amp; \text{elliptic},\\
+\alpha=4 &amp;\Rightarrow&amp; \text{parabolic},\\
+\alpha&gt;4 &amp;\Rightarrow&amp; \text{hyperbolic}.
+\end{array}}
+\]</span></p>
+</div>
+</div><div class="column" style="width:53%;">
+<p><img data-src="assets/figures/fig1_single_pulse_phase_diagram.png" style="width:92.0%" alt="Trace diagnostic versus pulse strength showing elliptic, parabolic, and hyperbolic regimes"></p>
+</div></div>
+<aside class="notes">
+<p>At alpha=0 the matrix is the identity, even though the trace diagnostic also equals one. The nontrivial parabolic point is alpha=4.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 4.4; fig1_single_pulse_phase_diagram.png.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="chapter-5" class="slide level2 chapter-slide chapter-style-pill">
+<h2><span class="chapter-title-badge">CHAPTER 05</span><span class="chapter-title-name">可观测量与重建</span></h2>
+<div class="slide-source-marker" data-source-line="1290">
+
+</div>
+<h3 id="如何把抽象的-möbius-映射变成可操作的读数">如何把抽象的 Möbius 映射变成可操作的读数？</h3>
+<p>固定 dilaton 调节面提供固有长度或固有时间比较； 不动通道、局部倍率与三通道层析共同连接矩阵数据和实验协议。</p>
+<aside class="notes">
+<p>本章从抽象共轭分类转向操作定义，重点强调局部尺度记忆与有限边界位移是互补读数。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="hyperbolic-memory-selects-two-invariant-channels" class="slide level2">
+<h2>Hyperbolic memory selects two invariant channels</h2>
+<div class="slide-source-marker" data-source-line="1301">
+
+</div>
+<p>For <span class="math inline">\(\alpha&gt;4\)</span>, write <span class="math inline">\(\omega=i\nu\)</span>, with <span class="math inline">\(\nu=\sqrt{\alpha/4-1}\)</span>:</p>
+<p><span class="math display">\[
+m_{\rm H}(z)=
+\frac{\cosh(\pi\nu)z-\nu\sinh(\pi\nu)}
+{\cosh(\pi\nu)-\nu^{-1}\sinh(\pi\nu)z}.
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Fixed channels</strong></p>
+<p><span class="math display">\[z_\ast=\pm\nu.\]</span></p>
+</div><div class="column" style="width:50%;">
+<p><strong>Projective multipliers</strong></p>
+<p><span class="math display">\[m'_{\rm H}(+\nu)=e^{2\pi\nu},
+\qquad
+m'_{\rm H}(-\nu)=e^{-2\pi\nu}.\]</span></p>
+</div></div>
+<div class="fragment">
+<p>The exponent <span class="math inline">\(\Lambda_{\rm mem}=\pi\nu\)</span> describes <strong>composition of projective maps</strong>, not local-time Lyapunov growth.</p>
+</div>
+<aside class="notes">
+<p>The two fixed projective directions are eigenlines of the transfer matrix. Their multipliers are reciprocal by det M=1.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 4.5.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-memory-changes-the-asymptotic-boundary-relation" class="slide level2">
+<h2>The memory changes the asymptotic boundary relation</h2>
+<div class="slide-source-marker" data-source-line="1345">
+
+</div>
+<p>Choose the unsourced right-moving representative <span class="math inline">\(G(v)=\sigma v\)</span>, where <span class="math inline">\(\sigma=\operatorname{sgn}\lambda\)</span>. Then</p>
+<p><span class="math display">\[
+e^{2A(z,v)}=
+\frac1{|\lambda|}\frac{F'(z)}{[1-\sigma F(z)v]^2},
+\qquad
+v_\partial(z)=\frac\sigma{F(z)}.
+\]</span></p>
+
+<img data-src="assets/figures/fig4_boundary_memory_curves.png" class="centered-figure r-stretch" style="width:57.0%" alt="Compactified outgoing asymptotic boundary curves for identity and three memory types"><aside class="notes">
+<p>The boundary locus is conformal rather than curvature-singular. The incoming relation is sigma/z; the outgoing relation is sigma/m_M(z). The figure uses sigma=+1.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 5.1; fig4_boundary_memory_curves.png.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-fixed-dilaton-cutoff-turns-frame-change-into-a-measurement" class="slide level2">
+<h2>A fixed-dilaton cutoff turns frame change into a measurement</h2>
+<div class="slide-source-marker" data-source-line="1364">
+
+</div>
+<p>The ideal boundary has divergent proper intervals. Regulate it geometrically by</p>
+<p><span class="math display">\[
+\varphi=\varphi_c,
+\qquad
+\epsilon=e^{-\varphi_c/2}\ll1.
+\]</span></p>
+<p>The finite renormalized interval is</p>
+<p><span class="math display">\[
+d\widehat s_F
+=\lim_{\epsilon\to0}\epsilon\,ds_{\rm prop}
+=\frac{\sqrt{F'(z)}}{|F(z)|}|dz|.
+\]</span></p>
+<p>For <span class="math inline">\(F_{\rm in}(z)=z\)</span> and <span class="math inline">\(F_{\rm out}(z)=m(z)\)</span>:</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+\mathcal R_m(z)
+=\frac{d\widehat s_{\rm out}}{d\widehat s_{\rm in}}
+=\frac{|z|\sqrt{m'(z)}}{|m(z)|}.
+\]</span></p>
+</div>
+<div class="small-note">
+Proper length for <span class="math inline">\(\lambda&gt;0\)</span>; proper time for <span class="math inline">\(\lambda&lt;0\)</span>.
+</div>
+<aside class="notes">
+<p>Holding a coordinate denominator fixed would be representative-dependent. Fixing the dilaton selects the same geometric cutoff under the paired Liouville redundancy.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 5.2.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-three-types-have-distinct-operational-signatures" class="slide level2">
+<h2>The three types have distinct operational signatures</h2>
+<div class="slide-source-marker" data-source-line="1402">
+
+</div>
+
+<img data-src="assets/figures/projective_memory_observable_signatures.png" class="centered-figure r-stretch" style="width:72.0%" alt="Operational signatures of elliptic, parabolic, and hyperbolic memory"><div class="fragment">
+<ul>
+<li><strong>Elliptic:</strong> reversible, label-dependent interval distortion</li>
+<li><strong>Parabolic:</strong> permanent boundary offset with unchanged local spacing</li>
+<li><strong>Hyperbolic:</strong> reciprocal magnification along two invariant channels</li>
+</ul>
+</div>
+<aside class="notes">
+<p>For the representative alpha=3, the elliptic map is a two-cycle. At alpha=4, the offset is Delta v=-sigma pi and R=1. At alpha=8, R(+1)=e^pi and R(-1)=e^{-pi}.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 5.3; projective_memory_observable_signatures.png.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="chapter-6" class="slide level2 chapter-slide chapter-style-pill">
+<h2><span class="chapter-title-badge">CHAPTER 06 · OPTIONAL</span><span class="chapter-title-name">互动练习与展示组件</span></h2>
+<div class="slide-source-marker" data-source-line="1420">
+
+</div>
+<h3 id="用选择题检验矩阵边界探针之间的联系">用选择题检验“矩阵—边界—探针”之间的联系</h3>
+<p>本章作为选讲材料：通过逐步显答案的选择题巩固边界实现、 固定 dilaton 调节器、三通道重建与三种记忆类型。</p>
+<aside class="notes">
+<p>若报告时间有限，可跳过本章，直接进入多脉冲复合。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="从射影散射数据到具体边界几何" class="slide level2 quiz-slide">
+<h2>从射影散射数据到具体边界几何</h2>
+<div class="slide-source-marker" data-source-line="1431">
+
+</div>
+<div class="quiz-question">
+<p><strong>Q1　为什么已有 <span class="math inline">\(M\)</span> 后还要选择 <span class="math inline">\(G\)</span>？</strong></p>
+</div>
+<div class="quiz-option">
+<p><strong>A.</strong> 为了重新定义左手征记忆矩阵 <span class="math inline">\(M\)</span>。</p>
+</div>
+<div class="quiz-option quiz-correct fragment answer-highlight" data-fragment-index="1">
+<p><strong>B.</strong> 为了把左手征数据 <span class="math inline">\(F\)</span> 嵌入一个具体的 Liouville 体度规。</p>
+</div>
+<div class="quiz-option">
+<p><strong>C.</strong> 为了保证关于 <span class="math inline">\(F\)</span> 的 Schwarzian 方程存在解。</p>
+</div>
+<div class="quiz-explanation fragment fade-in" data-fragment-index="2">
+<p><strong>说明：</strong> <span class="math inline">\(M\)</span> 只编码左手征的渐近射影记忆；给定 <span class="math inline">\(F\)</span> 与无源右手征函数 <span class="math inline">\(G\)</span> 后，才能选定具体 Liouville 度规，并讨论边界轨迹与固有间隔。</p>
+</div>
+<aside class="notes">
+<p>先让听众作答。第一次点击只把 B 变绿；第二次点击显示说明。</p>
+<p>[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="从射影散射数据到具体边界几何-1" class="slide level2 quiz-slide">
+<h2>从射影散射数据到具体边界几何</h2>
+<div class="slide-source-marker" data-source-line="1459">
+
+</div>
+<div class="quiz-question">
+<p><strong>Q3　<span class="math inline">\(1-\sigma Fv=0\)</span> 处的发散是什么？</strong></p>
+</div>
+<div class="quiz-option">
+<p><strong>A.</strong> 必然是曲率奇点。</p>
+</div>
+<div class="quiz-option quiz-correct fragment answer-highlight" data-fragment-index="1">
+<p><strong>B.</strong> 是当前坐标片的共形边界，曲率本身仍可保持有限。</p>
+</div>
+<div class="quiz-option">
+<p><strong>C.</strong> 必然是零测地线焦散。</p>
+</div>
+<div class="quiz-explanation fragment fade-in" data-fragment-index="2">
+<p><strong>说明：</strong> 这里是所选坐标片的共形边界，而非曲率奇点；曲率仍为常数 <span class="math inline">\(R=8\lambda\)</span>。没有额外的零测地线丛与聚焦定义，也不能直接称为焦散。</p>
+</div>
+<aside class="notes">
+<p>[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q3.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="从射影散射数据到具体边界几何-2" class="slide level2 quiz-slide">
+<h2>从射影散射数据到具体边界几何</h2>
+<div class="slide-source-marker" data-source-line="1485">
+
+</div>
+<div class="quiz-question">
+<p><strong>Q6　为何用固定膨胀子而非固定坐标？</strong></p>
+</div>
+<div class="quiz-option">
+<p><strong>A.</strong> 因为膨胀子总等于径向坐标。</p>
+</div>
+<div class="quiz-option quiz-correct fragment answer-highlight" data-fragment-index="1">
+<p><strong>B.</strong> 因为膨胀子是标量，其等值面给出较为协变的几何调节面。</p>
+</div>
+<div class="quiz-option">
+<p><strong>C.</strong> 因为固定坐标面在所有射影变换下都自动不变。</p>
+</div>
+<div class="quiz-explanation fragment fade-in" data-fragment-index="2">
+<p><strong>说明：</strong> <span class="math inline">\(\varphi=\varphi_c\)</span> 定义的是标量等值面；固定某个坐标或固定 <span class="math inline">\(1-FG\)</span> 会依赖所选的射影代表。</p>
+</div>
+<aside class="notes">
+<p>[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q6.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="固定膨胀子调节曲线与诱导度规" class="slide level2 quiz-slide">
+<h2>固定膨胀子调节曲线与诱导度规</h2>
+<div class="slide-source-marker" data-source-line="1511">
+
+</div>
+<div class="quiz-question">
+<p><strong>Q9　怎样把体度规拉回调节曲线？</strong></p>
+</div>
+<p>沿 <span class="math inline">\(v=v_\epsilon(z)\)</span> 有 <span class="math inline">\(\mathrm dv=v_\epsilon'(z)\,\mathrm dz\)</span>。</p>
+<div class="quiz-option quiz-correct fragment answer-highlight" data-fragment-index="1">
+<p><strong>A.</strong> <span class="math inline">\(\mathrm ds_{\partial,\epsilon}^2=-\mathrm e^{2A_c}v_\epsilon'(z)\,\mathrm dz^2\)</span>。</p>
+</div>
+<div class="quiz-option">
+<p><strong>B.</strong> <span class="math inline">\(\mathrm ds_{\partial,\epsilon}^2=-\mathrm e^{2A_c}[v_\epsilon'(z)]^2\,\mathrm dz^2\)</span>。</p>
+</div>
+<div class="quiz-option">
+<p><strong>C.</strong> <span class="math inline">\(\mathrm ds_{\partial,\epsilon}^2=-\mathrm e^{2A_c}\,\mathrm dz^2\)</span>。</p>
+</div>
+<div class="quiz-explanation fragment fade-in" data-fragment-index="2">
+<p><strong>说明：</strong> 这里只出现一次 <span class="math inline">\(v_\epsilon'\)</span>，因为体度规含交叉项 <span class="math inline">\(\mathrm dz\,\mathrm dv\)</span>，而不是 <span class="math inline">\(\mathrm dv^2\)</span>。</p>
+</div>
+<aside class="notes">
+<p>[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q9.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="固定dilaton调节曲线与诱导度规" class="slide level2 quiz-slide">
+<h2>固定dilaton调节曲线与诱导度规</h2>
+<div class="slide-source-marker" data-source-line="1539">
+
+</div>
+<div class="quiz-question">
+<p><strong>Q11　调节曲线的因果类型是什么？</strong></p>
+</div>
+<div class="quiz-option quiz-correct fragment answer-highlight" data-fragment-index="1">
+<p><strong>A.</strong> <span class="math inline">\(F'&gt;0\)</span> 时，<span class="math inline">\(\lambda&gt;0\)</span> 为空间类，<span class="math inline">\(\lambda&lt;0\)</span> 为时间类。</p>
+</div>
+<div class="quiz-option">
+<p><strong>B.</strong> 两个曲率扇区中都必定是时间类。</p>
+</div>
+<div class="quiz-option">
+<p><strong>C.</strong> 因果类型只由 <span class="math inline">\(F\)</span> 的数值决定，与 <span class="math inline">\(\lambda\)</span> 无关。</p>
+</div>
+<div class="quiz-explanation fragment fade-in" data-fragment-index="2">
+<p><strong>说明：</strong> 在号差 <span class="math inline">\((-,+)\)</span> 且 <span class="math inline">\(F'&gt;0\)</span> 时，诱导度规的符号由 <span class="math inline">\(\sigma=\operatorname{sgn}\lambda\)</span> 决定，因此两个曲率扇区的调节曲线具有不同因果类型。</p>
+</div>
+<aside class="notes">
+<p>[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q11.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="重整化间隔与局部尺度记忆" class="slide level2 quiz-slide">
+<h2>重整化间隔与局部尺度记忆</h2>
+<div class="slide-source-marker" data-source-line="1565">
+
+</div>
+<div class="quiz-question">
+<p><strong>Q16　<span class="math inline">\(\mathcal R_m=1\)</span> 是否意味着无记忆？</strong></p>
+</div>
+<div class="quiz-option">
+<p><strong>A.</strong> 是，因为所有可观测量都由 <span class="math inline">\(\mathcal R_m\)</span> 唯一决定。</p>
+</div>
+<div class="quiz-option quiz-correct fragment answer-highlight" data-fragment-index="1">
+<p><strong>B.</strong> 否，它只排除局部尺度变化，仍可能存在有限边界位移。</p>
+</div>
+<div class="quiz-option">
+<p><strong>C.</strong> 是，但仅限双曲型映射。</p>
+</div>
+<div class="quiz-explanation fragment fade-in" data-fragment-index="2">
+<p><strong>说明：</strong> <span class="math inline">\(\mathcal R_m=1\)</span> 只表示局部钟尺未改变；边界关系仍可能发生有限平移。抛物型记忆正是典型例子。</p>
+</div>
+<aside class="notes">
+<p>[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q16.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="三通道重建与四通道交比检验" class="slide level2 quiz-slide">
+<h2>三通道重建与四通道交比检验</h2>
+<div class="slide-source-marker" data-source-line="1591">
+
+</div>
+<div class="quiz-question">
+<p><strong>Q17　确定一般 Möbius 映射至少需要几条通道？</strong></p>
+</div>
+<div class="quiz-option">
+<p><strong>A.</strong> 两条，因为二维矩阵只有两行。</p>
+</div>
+<div class="quiz-option quiz-correct fragment answer-highlight" data-fragment-index="1">
+<p><strong>B.</strong> 三条，因为 Möbius 映射只有三个独立射影参数。</p>
+</div>
+<div class="quiz-option">
+<p><strong>C.</strong> 四条，因为矩阵写成 <span class="math inline">\(a,b,c,d\)</span> 四个系数。</p>
+</div>
+<div class="quiz-explanation fragment fade-in" data-fragment-index="2">
+<p><strong>说明：</strong> <span class="math inline">\(a,b,c,d\)</span> 的共同倍数不改变 Möbius 映射，因此只有三个独立参数。一般位置的三组输入—输出读数通常足以重建映射；第四条可用于一致性检验。</p>
+</div>
+<aside class="notes">
+<p>[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q17.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="三通道重建与四通道交比检验-1" class="slide level2 quiz-slide">
+<h2>三通道重建与四通道交比检验</h2>
+<div class="slide-source-marker" data-source-line="1617">
+
+</div>
+<div class="quiz-question">
+<p><strong>Q19　全入射／全出射交比能区分三类记忆吗？</strong></p>
+</div>
+<div class="quiz-option">
+<p><strong>A.</strong> 能，三个共轭类型对应三个不同交比。</p>
+</div>
+<div class="quiz-option quiz-correct fragment answer-highlight" data-fragment-index="1">
+<p><strong>B.</strong> 不能，因为同一个 Möbius 映射作用于全部四点时保持交比。</p>
+</div>
+<div class="quiz-option">
+<p><strong>C.</strong> 只有抛物型不能被区分。</p>
+</div>
+<div class="quiz-explanation fragment fade-in" data-fragment-index="2">
+<p><strong>说明：</strong> 全入射与全出射交比相等，只能检验四条读数是否服从同一个射影映射；若要保留入—出错配，需要使用混合交比。</p>
+</div>
+<aside class="notes">
+<p>[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q19–Q20.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="双曲型的两个不动通道" class="slide level2 quiz-slide">
+<h2>双曲型的两个不动通道</h2>
+<div class="slide-source-marker" data-source-line="1643">
+
+</div>
+<div class="quiz-question">
+<p><strong>Q24　不动通道上是否必有 <span class="math inline">\(\mathcal R=1\)</span>？</strong></p>
+</div>
+<div class="quiz-option">
+<p><strong>A.</strong> 必有，因为 <span class="math inline">\(m(z_*)=z_*\)</span>。</p>
+</div>
+<div class="quiz-option quiz-correct fragment answer-highlight" data-fragment-index="1">
+<p><strong>B.</strong> 不必；代入不动点后仍剩下 <span class="math inline">\(\sqrt{m'(z_*)}\)</span>。</p>
+</div>
+<div class="quiz-option">
+<p><strong>C.</strong> 必有，因为所有 Möbius 映射在不动点的导数都等于一。</p>
+</div>
+<div class="quiz-explanation fragment fade-in" data-fragment-index="2">
+<p><strong>说明：</strong> 不动点只固定中心位置，不固定邻域伸缩率：<span class="math inline">\(\mathcal R_m(z_*)=\sqrt{m'(z_*)}\)</span>。双曲型的两条不动通道可呈互逆的放大与压缩。</p>
+</div>
+<aside class="notes">
+<p>[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q24–Q25.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="椭圆型脉冲位置与抛物型" class="slide level2 quiz-slide">
+<h2>椭圆型、脉冲位置与抛物型</h2>
+<div class="slide-source-marker" data-source-line="1669">
+
+</div>
+<div class="quiz-question">
+<p><strong>Q32　抛物型的主要操作信号是什么？</strong></p>
+</div>
+<div class="quiz-option">
+<p><strong>A.</strong> 两个不动通道附近的互逆指数伸缩。</p>
+</div>
+<div class="quiz-option quiz-correct fragment answer-highlight" data-fragment-index="1">
+<p><strong>B.</strong> 局部尺度比可保持为一，但边界零点发生有限平移。</p>
+</div>
+<div class="quiz-option">
+<p><strong>C.</strong> 有界的周期性旋转。</p>
+</div>
+<div class="quiz-explanation fragment fade-in" data-fragment-index="2">
+<p><strong>说明：</strong> 临界映射满足 <span class="math inline">\(\mathcal R_m=1\)</span>，却有 <span class="math inline">\(\Delta v_\partial=-\sigma\pi\)</span>。因此“局部钟尺不变”和“没有记忆”不是同一件事。</p>
+</div>
+<aside class="notes">
+<p>[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q32–Q33.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="callout-样式信息与建议" class="slide level2 callout-demo">
+<h2>Callout 样式：信息与建议</h2>
+<div class="slide-source-marker" data-source-line="1695">
+
+</div>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div title="Note · 背景信息">
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note · 背景信息</strong></p>
+</div>
+<div class="callout-content">
+<p>射影记忆保存在早、晚真空区之间的相对 <span class="math inline">\(\mathrm{PSL}(2,\mathbb R)\)</span> 框架中。</p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div title="Tip · 操作建议">
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip · 操作建议</strong></p>
+</div>
+<div class="callout-content">
+<p>先用三条校准通道重建 Möbius 映射，再用第四条通道检验交比一致性。</p>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<div class="fragment fade-up">
+<div class="callout-usage">
+适用场景：<strong>Note</strong> 补充背景；<strong>Tip</strong> 给出方法、捷径或推荐做法。
+</div>
+</div>
+<aside class="notes">
+<p>本页展示 callout-note 与 callout-tip 的默认外观。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="callout-样式重点与风险" class="slide level2 callout-demo">
+<h2>Callout 样式：重点与风险</h2>
+<div class="slide-source-marker" data-source-line="1725">
+
+</div>
+<div title="Important · 重点">
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important · 重点</strong></p>
+</div>
+<div class="callout-content">
+<p><span class="math inline">\(\mathcal R_m=1\)</span> 只排除局部尺度变化，不能单独排除有限边界位移。</p>
+<p><span class="math display">\[
+\mathcal R_m(z)=\frac{|z|\sqrt{m'(z)}}{|m(z)|}
+\]</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div title="Warning · 易混淆点">
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Warning · 易混淆点</strong></p>
+</div>
+<div class="callout-content">
+<p>不要把共形因子发散直接解释为曲率奇点。</p>
+<p><span class="math display">\[
+\mathcal R_m(z)=\frac{|z|\sqrt{m'(z)}}{|m(z)|}
+\]</span></p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div title="Caution · 使用限制">
+<div class="callout callout-caution callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Caution · 使用限制</strong></p>
+</div>
+<div class="callout-content">
+<p>共轭类型不能替代共同框架、调节器和通道标定。</p>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>Important 用于必须记住的主结论；Warning 指出常见误区；Caution 强调适用范围或潜在风险。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="callout-样式外观密度" class="slide level2 callout-demo">
+<h2>Callout 样式：外观密度</h2>
+<div class="slide-source-marker" data-source-line="1764">
+
+</div>
+<div title="Default · 完整样式">
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Default · 完整样式</strong></p>
+</div>
+<div class="callout-content">
+<p>带有标题区、图标、边框和背景，视觉权重最高，适合页面上的主要提示。</p>
+</div>
+</div>
+</div>
+</div>
+<div title="Simple · 简洁样式">
+<div class="callout callout-tip callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Simple · 简洁样式</strong></p>
+</div>
+<div class="callout-content">
+<p>保留语义色和基本结构，适合与正文并列的辅助说明。</p>
+<p><span class="math display">\[
+\mathcal R_m(z)=\frac{|z|\sqrt{m'(z)}}{|m(z)|}
+\]</span></p>
+</div>
+</div>
+</div>
+</div>
+<div title="Minimal · 最小样式">
+<div class="callout callout-important no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Minimal · 最小样式</strong></p>
+</div>
+<div class="callout-content">
+<p>视觉装饰最少，适合信息密度较高、又需要轻量强调的页面。</p>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>同一语义类型也可以通过 appearance 属性改变视觉密度：default、simple、minimal。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="callout-样式学术报告组合" class="slide level2 callout-demo">
+<h2>Callout 样式：学术报告组合</h2>
+<div class="slide-source-marker" data-source-line="1787">
+
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div title="Definition">
+<div class="callout callout-note no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Definition</strong></p>
+</div>
+<div class="callout-content">
+<p>重整化间隔定义为 <span class="math display">\[
+\mathrm d\widehat s_F
+=\frac{\sqrt{F'(z)}}{|F(z)|}|\mathrm dz|.
+\]</span></p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:52%;">
+<div title="Interpretation">
+<div class="callout callout-tip no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Interpretation</strong></p>
+</div>
+<div class="callout-content">
+<p>间隔比 <span class="math display">\[
+\mathcal R_m(z)=\frac{|z|\sqrt{m'(z)}}{|m(z)|}
+\]</span> 测量局部钟尺的放大或压缩。</p>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<div title="Takeaway">
+<div class="callout callout-important no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>Takeaway</strong></p>
+</div>
+<div class="callout-content">
+<p>边界位移与局部尺度变化是互补读数，应同时报告。</p>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>本页展示无图标、双栏和公式混排，适合正式学术报告。可直接复制这些 fenced-div 结构。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="chapter-7" class="slide level2 chapter-slide chapter-style-pill">
+<h2><span class="chapter-title-badge">CHAPTER 07</span><span class="chapter-title-name">多脉冲、总结与展望</span></h2>
+<div class="slide-source-marker" data-source-line="1825">
+
+</div>
+<h3 id="单脉冲记忆如何复合并产生新的总共轭类型">单脉冲记忆如何复合，并产生新的总共轭类型？</h3>
+<p>有序矩阵乘积使多脉冲记忆具有非交换性； 紧支撑方形脉冲进一步给出可精确控制的多单元实现。</p>
+<aside class="notes">
+<p>本章讨论多脉冲推广，并回到开篇问题总结全文。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="memory-cells-compose-as-an-ordered-product" class="slide level2">
+<h2>Memory cells compose as an ordered product</h2>
+<div class="slide-source-marker" data-source-line="1836">
+
+</div>
+<p>For an arbitrary short-range source,</p>
+<p><span class="math display">\[
+M[U]=\mathcal P\exp\!\left[
+\int dx^+\,U(x^+)
+\begin{pmatrix}
+-x^+&amp;-(x^+)^2\\1&amp;x^+
+\end{pmatrix}
+\right].
+\]</span></p>
+<p>For separated supports encountered in the order <span class="math inline">\(1,2,\ldots,N\)</span>:</p>
+<div class="equation-focus">
+<p><span class="math display">\[M_{\rm tot}=M_N\cdots M_2M_1.\]</span></p>
+</div>
+<div class="fragment fade-up">
+<p>Projective memory is therefore <strong>noncommutative</strong> and is not summarized by an additive scalar.</p>
+</div>
+<aside class="notes">
+<p>The generators at different affine locations do not commute. The ordering is physical once the incoming affine frame and support ordering are fixed.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 6.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="two-elliptic-cells-can-produce-hyperbolic-total-memory" class="slide level2">
+<h2>Two elliptic cells can produce hyperbolic total memory</h2>
+<div class="slide-source-marker" data-source-line="1869">
+
+</div>
+<div class="columns">
+<div class="column" style="width:47%;">
+<p>For two identical cells separated by affine distance <span class="math inline">\(L\)</span>,</p>
+<p><span class="math display">\[
+\operatorname{Tr}M_{\rm tot}
+=2\cos(2\pi\omega)
+-\frac{L^2}{\omega^2}\sin^2(\pi\omega).
+\]</span></p>
+<p>Hence</p>
+<div class="equation-focus">
+<p><span class="math display">\[
+|L|&gt;2|\omega\cot(\pi\omega)|
+\quad\Longrightarrow\quad
+M_{\rm tot}\ \text{hyperbolic}.
+\]</span></p>
+</div>
+</div><div class="column" style="width:53%;">
+<p><img data-src="assets/figures/fig5_two_cell_trace_vs_separation.png" style="width:92.0%" alt="Trace of two-cell memory versus separation showing a hyperbolic transition"></p>
+</div></div>
+<aside class="notes">
+<p>This formula is exact for disjoint supports. Unmodified arctangent tails overlap, so exact factorization is supplied by the compact-support construction on the next slide.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 6; fig5_two_cell_trace_vs_separation.png.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="compact-square-pulses-realize-exact-multi-cell-composition" class="slide level2">
+<h2>Compact square pulses realize exact multi-cell composition</h2>
+<div class="slide-source-marker" data-source-line="1911">
+
+</div>
+<p>For a centered square cell of width <span class="math inline">\(\ell\)</span>, let <span class="math inline">\(r=k\ell\)</span> with <span class="math inline">\(k=\sqrt\kappa|A|/2\)</span>. Its trace is</p>
+<p><span class="math display">\[
+\operatorname{Tr}M_{\rm sq}(r)=2\cosh r-r\sinh r.
+\]</span></p>
+<p>It decreases monotonically and crosses <span class="math inline">\(-2\)</span> once:</p>
+<p><span class="math display">\[
+r_{\rm crit}\simeq2.39936.
+\]</span></p>
+<div class="equation-focus">
+<p><span class="math display">\[
+\boxed{
+\begin{array}{ccl}
+0&lt;r&lt;r_{\rm crit}&amp;\Rightarrow&amp;\text{elliptic},\\
+r=r_{\rm crit}&amp;\Rightarrow&amp;\text{parabolic},\\
+r&gt;r_{\rm crit}&amp;\Rightarrow&amp;\text{hyperbolic}.
+\end{array}}
+\]</span></p>
+</div>
+<p>Disjoint square cells compose by an <strong>exact finite ordered product</strong>.</p>
+<aside class="notes">
+<p>The scalar is continuous and piecewise affine. Its null stress has finite jumps but no delta function. Smooth compact-support approximations converge to the same matrices.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 6.1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="what-survives-after-the-pulse" class="slide level2">
+<h2>What survives after the pulse?</h2>
+<div class="slide-source-marker" data-source-line="1947">
+
+</div>
+<div class="keyline">
+<p>A localized matter pulse leaves a finite mismatch between asymptotic projective frames, even though the bulk remains locally constant-curvature.</p>
+</div>
+<div class="fragment">
+<ol type="1">
+<li>The exact field equations reduce to <strong>Liouville + chiral Schwarzian constraints</strong>.</li>
+<li>Linear scattering produces a framed memory <span class="math inline">\([M]\in\mathbf{PSL}(2,\mathbb R)\)</span>.</li>
+<li>Pulse strength selects <strong>elliptic, parabolic, or hyperbolic</strong> memory.</li>
+<li>A fixed-dilaton cutoff converts the map into <strong>boundary and interval observables</strong>.</li>
+<li>Multiple cells compose <strong>noncommutatively</strong> and can change the total type.</li>
+</ol>
+</div>
+<aside class="notes">
+<p>Close by returning to the opening puzzle: the invariant datum is not local curvature but relative asymptotic integration data. Natural next steps are nonconstant potentials and a full boundary phase-space formulation.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 7.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="appendix" class="slide level2 chapter-slide chapter-style-pill">
+<h2><span class="chapter-title-badge">BACKUP</span><span class="chapter-title-name">精确公式与代表性映射</span></h2>
+<div class="slide-source-marker" data-source-line="1971">
+
+</div>
+<h3 id="用于回答技术细节的补充推导">用于回答技术细节的补充推导</h3>
+<p>以下页面保留精确的 sourced projective coordinate， 以及 elliptic、parabolic、hyperbolic 三类操作映射的代表例。</p>
+<aside class="notes">
+<p>从这里开始是备份页，不计入主报告叙事。</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="backup-the-exact-sourced-projective-coordinate" class="slide level2">
+<h2>Backup: the exact sourced projective coordinate</h2>
+<div class="slide-source-marker" data-source-line="1982">
+
+</div>
+<p>Let <span class="math inline">\(\Theta(z)=\arctan z+\pi/2\)</span>. With the incoming normalization <span class="math inline">\(F_{\rm in}=z\)</span>,</p>
+<p><span class="math display">\[
+F(z)=
+\begin{cases}
+-\omega\cot[\omega\Theta(z)], &amp; 0&lt;\alpha&lt;4,\\[4pt]
+-1/\Theta(z), &amp; \alpha=4,\\[4pt]
+-\nu\coth[\nu\Theta(z)], &amp; \alpha&gt;4,
+\end{cases}
+\]</span></p>
+<p>where <span class="math inline">\(\omega=\sqrt{1-\alpha/4}\)</span> and <span class="math inline">\(\nu=\sqrt{\alpha/4-1}\)</span>.</p>
+<aside class="notes">
+<p>Use this backup slide if the audience asks how the three branches appear directly from the Schwarzian equation.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 4.1.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="backup-representative-operational-maps" class="slide level2">
+<h2>Backup: representative operational maps</h2>
+<div class="slide-source-marker" data-source-line="2003">
+
+</div>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Representative map</th>
+<th>Boundary / interval readout</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>elliptic, <span class="math inline">\(\alpha=3\)</span></td>
+<td><span class="math inline">\(m_E(z)=-1/(4z)\)</span></td>
+<td><span class="math inline">\(\mathcal R_E(z)=2|z|\)</span>; two-cycle</td>
+</tr>
+<tr class="even">
+<td>parabolic, <span class="math inline">\(\alpha=4\)</span></td>
+<td><span class="math inline">\(m_P(z)=z/(1-\pi z)\)</span></td>
+<td><span class="math inline">\(\Delta v_\partial=-\sigma\pi\)</span>; <span class="math inline">\(\mathcal R_P=1\)</span></td>
+</tr>
+<tr class="odd">
+<td>hyperbolic, <span class="math inline">\(\alpha=8\)</span></td>
+<td><span class="math inline">\(m_H(z)=\dfrac{\cosh\pi\,z-\sinh\pi}{\cosh\pi-\sinh\pi\,z}\)</span></td>
+<td><span class="math inline">\(\mathcal R_H(\pm1)=e^{\pm\pi}\)</span></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Iteration refers to repeated aligned cells, not dynamical time evolution within one geometry.</p>
+<p>[Sources] projectiveMemory2D.tex, Sec. 5.3 and Table 2.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+<script>
+(function () {
+  const config = {
+    file: "/Users/zhongy/360Yun/我的课程/2025量子场论/2026 QFT/quarto-projective-memory-slides-template/template.qmd",
+    editor: "vscode",
+    label: "编辑本页"
+  };
+
+  function sourceHref(line) {
+    const encodedFile = encodeURI(config.file)
+      .replace(/#/g, "%23")
+      .replace(/\?/g, "%3F");
+
+    if (config.editor === "cursor") {
+      return "cursor://file" + encodedFile + ":" + line;
+    }
+    if (config.editor === "file") {
+      return "file://" + encodedFile + "#L" + line;
+    }
+    return "vscode://file" + encodedFile + ":" + line;
+  }
+
+  function addSourceLink(slide, line) {
+    if (!slide || slide.querySelector(":scope > .slide-source-link")) return;
+
+    const link = document.createElement("a");
+    link.className = "slide-source-link";
+    link.href = sourceHref(line);
+    link.textContent = config.label;
+    link.title = "打开源文件第 " + line + " 行";
+    link.setAttribute("aria-label", link.title);
+    link.setAttribute("data-preview-link", "false");
+    link.addEventListener("click", function (event) {
+      event.stopPropagation();
+    });
+    slide.appendChild(link);
+  }
+
+  document.querySelectorAll(".slide-source-marker[data-source-line]")
+    .forEach(function (marker) {
+      addSourceLink(marker.closest("section"), Number(marker.dataset.sourceLine));
+    });
+
+  addSourceLink(document.getElementById("title-slide"), 1);
+})();
+</script>
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>Your presentation footer</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="template_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="template_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="template_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="template_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="template_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="template_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="template_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="template_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="template_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="template_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="template_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

@@ -1,0 +1,2015 @@
+---
+title: "Presentation Title"
+subtitle: "Presentation Subtitle"
+author: "Your Name"
+institute: "Your Institution"
+date: today
+
+filters:
+  - slide-source-links.lua
+
+slide-source-links:
+  show: true  # 是否显示回到源代码
+  editor: vscode
+  label: "编辑本页"
+
+format:
+  revealjs:
+    theme: serif
+    css: slides.css
+    footer: "Your presentation footer"
+    slide-number: c/t
+    width: 1600
+    height: 900
+    margin: 0.1
+    transition: fade
+    background-transition: fade
+    center: false
+    controls: true
+    progress: true
+    hash: true
+    history: true
+    chalkboard: true
+    preview-links: auto
+
+execute:
+  echo: false
+---
+
+## 目录 {.agenda-slide}
+
+1. [**研究问题与路线**](#chapter-1) — 常曲率时空为何仍能留下有限记忆？
+2. [**AdS$_2$ 几何字典**](#chapter-2) — 坐标片、时间生成元与物理边界时间
+3. [**边界作用量与边界模**](#chapter-3) — GHY 项、球对称约化与重参数化
+4. [**MMSS 的精确射影记忆**](#chapter-4) — Schwarzian 约束、线性散射与三种共轭类型
+5. [**可观测量与重建**](#chapter-5) — 固定 dilaton 调节器、边界读数与通道层析
+6. [**互动练习与展示组件**](#chapter-6) — 从概念辨析到三通道重建
+7. [**多脉冲、总结与展望**](#chapter-7) — 非交换复合、方形脉冲与最终结论
+
+<div class="agenda-note">备份推导与代表性操作映射置于文末附录。</div>
+
+::: {.notes}
+本报告分为七个单栏章节。第三章集中解释边界项为何具有“体作用量中曲率耦合函数乘以外曲率”的形式。
+:::
+
+## <span class="chapter-title-badge">CHAPTER 01</span><span class="chapter-title-name">研究问题与路线</span> {#chapter-1 .chapter-slide .chapter-style-pill}
+
+### 常曲率几何如何保存有限的脉冲历史？
+
+从二维引力记忆的核心悖论出发，建立
+“物质脉冲—线性散射—射影映射—边界观测”的整条逻辑链。
+
+::: {.notes}
+本章提出问题并给出全报告路线图。
+:::
+
+## The puzzle: constant curvature, nontrivial memory
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+After a localized chiral pulse:
+
+- the scalar flux vanishes again;
+- the metric remains locally constant-curvature;
+- there are no transverse detector arms in two dimensions.
+
+:::
+
+::: {.column width="52%"}
+
+> What finite geometric information can still distinguish the early and late vacuum regions?
+
+::: {.fragment .fade-up}
+
+**Answer:** their relative projective frame is changed by an element of
+$\mathbf{PSL}(2,\mathbb R)$.
+
+:::
+
+:::
+
+::::
+
+::: {.notes}
+Opening tension: the effect is relational. It is not four-dimensional transverse displacement memory.
+
+[Sources] projectiveMemory2D.tex, Sec. 1.
+:::
+
+## One pulse connects five equivalent descriptions
+
+::: {.equation-focus}
+
+$$
+f(x^+)
+\;\longrightarrow\;
+U(x^+)=\frac{\kappa}{4}[f'(x^+)]^2
+\;\longrightarrow\;
+\psi''-U\psi=0
+\;\longrightarrow\;
+M
+\;\longrightarrow\;
+\bigl(v_\partial,\mathcal R_m\bigr).
+$$
+
+:::
+
+::: {.fragment}
+
+- **Matter:** a localized left-moving scalar profile
+- **Scattering:** a zero-energy linear problem
+- **Memory:** a finite transfer matrix
+- **Observable:** a boundary relation and a regulated interval ratio
+
+:::
+
+::: {.notes}
+This is the roadmap for the entire talk. Each arrow is derived from the exact field equations.
+
+[Sources] projectiveMemory2D.tex, Eq. (1.1) and abstract.
+:::
+
+## <span class="chapter-title-badge">CHAPTER 02</span><span class="chapter-title-name">AdS$_2$ 几何字典</span> {#chapter-2 .chapter-slide .chapter-style-pill}
+
+### 同一常曲率时空，不同坐标片与不同时间选择
+
+区分局部几何、坐标覆盖和时间生成元，避免把
+Poincaré、global 与 Rindler 表示误认为不同的二维时空。
+
+::: {.notes}
+本章建立后续讨论所需的 AdS2 坐标与群论语言。
+:::
+
+## Pure AdS$_2$：同一几何的多种“观察方式”
+
+::: {.keyline}
+
+Maldacena--Stanford--Yang 列出的不是几种不同的 AdS$_2$，而是同一常负曲率时空的不同坐标覆盖与不同时间选择。
+
+:::
+
+$$
+R=-2
+$$
+
+理解坐标差异时，始终分清三层：
+
+1. **局部几何：**曲率完全相同；
+2. **坐标与时间：**覆盖范围、视界和 Hamiltonian 不同；
+3. **完整引力解：**边界条件与 dilaton 才赋予温度、质量和熵物理意义。
+
+::: {.notes}
+本节的主线是“局部相同、全局覆盖不同、物理边界选择不同”。不要把坐标视界误认为曲率奇点，也不要把度规的坐标等价误认为完整 JT 解等价。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1, Eqs. (2.1)--(2.2).
+:::
+
+## 四种表示各自回答不同的问题
+
+| 表示 | 覆盖范围 | 显式结构 | 最适合的问题 |
+|---|---|---|---|
+| global $(\nu,\sigma)$ | 完整 universal cover | 两条边界、完整因果结构 | 光线能到哪里？patch 位于何处？ |
+| Poincaré $(\hat t,z)$ | 一个菱形 patch | 单侧边界、Poincaré 视界 | 零温相关函数、边界重参数化 |
+| Rindler $(\hat\tau,\rho)$ | 一个外部楔形区 | Killing 视界、热时间 | 黑洞外部、有限温和近视界物理 |
+| embedding $Y^A$ | 坐标无关 | 线性的 $SO(2,1)$ 作用 | $SL(2,\mathbb R)$、dilaton 与守恒荷 |
+
+::: {.fragment .fade-up}
+
+**一句话：**global 看全局，Poincaré 做边界计算，Rindler 看视界与温度，embedding 看对称性。
+
+:::
+
+::: {.notes}
+这里的“单侧边界”是指一个 Poincaré patch 接触到的一段渐近边界；完整 global AdS2 有左右两条类时边界。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1 and Fig. 1.
+:::
+
+## 同一张 AdS$_2$，不同坐标只看到不同区域
+
+![](assets/figures/msy_ads2_coordinate_patches.png){fig-alt="MSY 论文中的 Euclidean AdS2、global AdS2、Poincaré patch 与 Rindler wedges" width="96%" .centered-figure}
+
+::: {.small-note}
+
+黄色：Poincaré patch；红色：Rindler patch。patch 的边缘是坐标视界，不是曲率奇点。
+
+:::
+
+::: {.notes}
+图 (a) 是欧氏双曲圆盘；(b)(c) 把 Poincaré 和 Rindler 区域放进 global 条带；(d) 表示一对一般的 Rindler wedges。不同放置方式由 SL(2,R) 等距变换联系。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Fig. 1. Image reproduced from the locally downloaded TeX source bundle.
+:::
+
+## 欧氏 AdS$_2$：上半平面与双曲圆盘覆盖同一空间
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+**Poincaré 上半平面**
+
+$$
+ds^2=\frac{dt^2+dz^2}{z^2},
+\qquad z>0, t\in\mathbb R.
+$$
+
+- 边界在 $z=0$
+- 便于设置 $z=\epsilon$ 截断
+- 便于写边界相关函数与 $t(u)$
+
+:::
+
+::: {.column width="52%"}
+
+**双曲极坐标**
+
+$$
+ds^2=d\rho^2+\sinh^2\rho\,d\tau^2,
+\qquad \tau\sim\tau+2\pi.
+$$
+
+- $\rho=0$ 是圆盘中心
+- $\rho\to\infty$ 是边界圆
+- 热周期与绕数变得显式
+
+:::
+
+::::
+
+::: {.equation-focus}
+
+$$
+t=\tan\frac{\tau}{2}
+\qquad (\rho\to\infty)
+$$
+
+:::
+
+::: {.notes}
+欧氏情况下两套坐标都覆盖整个双曲空间；区别是边界被表示为“实轴加无穷远点”还是一个圆。边界映射 t=tan(tau/2) 把圆去掉一点后展开为实轴。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Secs. 2.1 and 3.1, Eqs. (2.1) and (3.16).
+:::
+
+## global 坐标把完整因果结构展开成条带
+
+:::: {.columns}
+
+::: {.column width="52%"}
+
+$$
+ds^2=\frac{-d\nu^2+d\sigma^2}{\sin^2\sigma},
+\qquad 0<\sigma<\pi,\quad \nu\in\mathbb R.
+$$
+
+- $\sigma=0$ 与 $\sigma=\pi$：两条渐近边界
+- 去掉共形因子后是平直条带
+- 光线满足 $d\nu=\pm d\sigma$
+- $\nu\in\mathbb R$ 表示取 universal cover
+
+:::
+
+::: {.column width="48%"}
+
+::: {.equation-focus}
+
+$$
+ds^2\sim-d\nu^2+d\sigma^2
+$$
+
+:::
+
+global 坐标适合判断：
+
+- Poincaré patch 在完整时空的哪里？
+- Rindler 视界后面还有什么区域？
+- 一条粒子轨迹是否离开某个 patch？
+
+:::
+
+::::
+
+::: {.notes}
+global 坐标的价值主要是因果结构，而不是让 Schwarzian 计算最简。取 universal cover 是为了展开原始嵌入双曲面的周期时间，避免闭合类时曲线。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1, Eq. (2.1).
+:::
+
+## Poincaré 坐标只覆盖 global AdS$_2$ 的一个菱形区
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+$$
+ds^2=\frac{-d\hat t^{\,2}+dz^2}{z^2},
+\qquad z>0.
+$$
+
+- $z=0$：渐近边界
+- $z\to\infty$：Poincaré 视界
+- $\partial_{\hat t}$：Poincaré Hamiltonian
+- 欧氏时间不强制周期，因此自然描述零温极限
+
+:::
+
+::: {.column width="52%"}
+
+与 global 坐标的关系：
+
+$$
+\hat t=\frac{\sin\nu}{\cos\nu+\cos\sigma},
+\qquad
+z=\frac{\sin\sigma}{\cos\nu+\cos\sigma}.
+$$
+
+只有
+
+$$
+\cos\nu+\cos\sigma>0
+$$
+
+的菱形区域被覆盖。
+
+:::
+
+::::
+
+::: {.notes}
+z 到无穷远并不意味着曲率发散；R 始终等于 -2。称它“零温坐标”是相对于 Poincaré 时间生成元和相应真空而言，并不是局部几何测出了零温。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1; coordinate transformation obtained from the standard AdS2 embedding used in Eq. (2.2).
+:::
+
+## Rindler 坐标把一个 AdS$_2$ 楔形区写成黑洞外部
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+$$
+ds^2=d\rho^2-\sinh^2\rho\,d\hat\tau^2.
+$$
+
+令 $r=\cosh\rho$，则
+
+$$
+ds^2=\frac{dr^2}{r^2-1}-(r^2-1)d\hat\tau^2.
+$$
+
+因此 $r=1$，即 $\rho=0$，是 Killing 视界。
+
+:::
+
+::: {.column width="52%"}
+
+它与 Poincaré patch 的关系为
+
+$$
+z=\frac{1}{\cosh\rho+\sinh\rho\cosh\hat\tau},
+$$
+
+$$
+\hat t=\frac{\sinh\rho\sinh\hat\tau}
+{\cosh\rho+\sinh\rho\cosh\hat\tau}.
+$$
+
+在边界：
+
+$$
+\boxed{\hat t=\tanh\frac{\hat\tau}{2}},
+\qquad -1<\hat t<1.
+$$
+
+:::
+
+::::
+
+::: {.notes}
+Rindler 时间从负无穷到正无穷，只对应 Poincaré 边界上的有限区间，这直接显示它只覆盖一个楔形区。rho=0 是坐标/Killing 视界而非曲率奇点。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1 and Fig. 1; transformations obtained from the embedding parametrizations.
+:::
+
+## 有限温来自时间周期与视界正则性，而不是曲率变化
+
+Euclidean continuation $\hat\tau=-i\tau$ 后，视界附近
+
+$$
+ds^2=d\rho^2+\sinh^2\rho\,d\tau^2
+\simeq d\rho^2+\rho^2d\tau^2.
+$$
+
+为了使 $\rho=0$ 没有锥形奇点，必须有
+
+::: {.equation-focus}
+
+$$
+\tau\sim\tau+2\pi.
+$$
+
+:::
+
+若物理边界时间 $u\sim u+\beta$，取
+
+$$
+\tau=\frac{2\pi}{\beta}u,
+\qquad T=\frac1\beta.
+$$
+
+::: {.fragment .fade-up}
+
+所以温度由 **Rindler 时间选择 + Killing 视界 + Euclidean 周期 + 物理边界时钟** 共同定义。
+
+:::
+
+::: {.notes}
+这与平直时空中的 Unruh/Rindler 现象同构：同一个局部几何，相对于不同 Hamiltonian 可以有不同真空和热解释。在完整 JT 解中，dilaton 和边界条件进一步把这套选择变成有质量、熵和温度的黑洞物理。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Secs. 2.1 and 3.1.
+:::
+
+## “零温与有限温只是坐标变换”只在度规层面成立
+
+| 比较层次 | Poincaré 与 Rindler 的关系 |
+|---|---|
+| 局部度规 | 都有 $R=-2$，可由坐标变换联系 |
+| 覆盖区域 | Poincaré patch 与 Rindler wedge 不同 |
+| 时间生成元 | $\partial_{\hat t}$ 与 $\partial_{\hat\tau}$ 是不同的 $SL(2,\mathbb R)$ 生成元 |
+| 量子态 | 对一个时间定义的真空，对另一个时间可表现为热态 |
+| JT 完整解 | dilaton、截断边界和物理时钟可区分质量、熵与温度 |
+
+::: {.keyline}
+
+- 相同的 $AdS_2$度规
+$\quad\not \Rightarrow \quad$
+相同的完整 JT 引力解.
+
+:::
+
+::: {.notes}
+这页用于避免两个相反误区：既不能把有限温解释成曲率改变，也不能因为度规可坐标变换就说黑洞热力学全是假的。物理差异储存在 dilaton、边界条件、状态和 Hamiltonian 选择中。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Secs. 2.1--3.1.
+:::
+
+## embedding 表示把坐标变换化为线性的 $SO(2,1)$ 作用
+
+AdS$_2$ 是 $\mathbb R^{2,1}$ 中的双曲面：
+
+$$
+-Y_{-1}^2-Y_0^2+Y_1^2=-1,
+\qquad
+ds^2=-dY_{-1}^2-dY_0^2+dY_1^2.
+$$
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+**global 参数化**
+
+$$
+Y_{-1}=\frac{\cos\nu}{\sin\sigma},
+\quad
+Y_0=\frac{\sin\nu}{\sin\sigma},
+\quad
+Y_1=\cot\sigma.
+$$
+
+:::
+
+::: {.column width="50%"}
+
+**Rindler 参数化**
+
+$$
+Y_{-1}=\cosh\rho,
+\quad
+Y_0=\sinh\rho\sinh\hat\tau,
+\quad
+Y_1=\sinh\rho\cosh\hat\tau.
+$$
+
+:::
+
+::::
+
+::: {.fragment}
+
+$SO(2,1)\simeq PSL(2,\mathbb R)$ 线性作用于 $Y^A$；JT dilaton 解也可写成 $\phi=Z\!\cdot\!Y$。
+
+:::
+
+::: {.notes}
+embedding 方法不是为了让边界相关函数最简，而是为了把等距变换、不同坐标参数化、dilaton 解和 SL(2,R) 守恒荷统一起来。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Eqs. (2.2) and (3.3).
+:::
+
+## 三种时间对应三类 $SL(2,\mathbb R)$ 生成元
+
+| 时间流 | 共轭类型 | 直观作用 | 几何表现 |
+|---|---|---|---|
+| global $\partial_\nu$ | elliptic | 嵌入空间中的旋转型流 | 完整 global 时间，无 Rindler 视界 |
+| Poincaré $\partial_{\hat t}$ | parabolic | 边界实线上的平移 | 退化的 Poincaré 视界 |
+| Rindler $\partial_{\hat\tau}$ | hyperbolic | Lorentz boost 型流 | 一对 wedges 与 bifurcate horizon |
+
+::: {.equation-focus}
+
+$$
+\text{坐标选择}
+\quad\Longleftrightarrow\quad
+\text{选定一个 }SL(2,\mathbb R)\text{ 生成元作为 Hamiltonian}.
+$$
+
+:::
+
+::: {.fragment .fade-up}
+
+这与射影记忆的 elliptic/parabolic/hyperbolic 分类共享同一群论骨架，但分类对象不同。
+
+:::
+
+::: {.notes}
+这里分类的是 Killing 时间生成元；射影记忆中分类的是早晚仿射 frame 之间的 transfer matrix。二者使用同一 PSL(2,R) 共轭分类，却不能直接解释为同一个物理量。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.1; standard classification of one-parameter subgroups of PSL(2,R).
+:::
+
+## 物理边界时间 $u$ 与 AdS 坐标时间 $t$ 不是同一个量
+
+在 Euclidean Poincaré 坐标中，截断边界是一条曲线
+
+$$
+(t(u),z(u)).
+$$
+
+固定边界诱导度规
+
+$$
+g_{uu}=\frac{t'(u)^2+z'(u)^2}{z(u)^2}
+=\frac1{\epsilon^2}
+$$
+
+给出
+
+::: {.equation-focus}
+
+$$
+z(u)=\epsilon t'(u)+O(\!\epsilon^3).
+$$
+
+:::
+
+- $u$：UV 理论使用的物理边界时钟；
+- $t$：Poincaré 边界坐标；
+- $t(u)$：物理边界嵌入 AdS$_2$ 的方式。
+
+::: {.notes}
+改变 t(u) 不只是给同一条边界重新标号；在固定 u 和固定诱导度规后，它改变从完整 AdS2 中切出哪一块区域，因此物质相关函数也会改变。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.2, Eq. (2.4).
+:::
+
+## <span class="chapter-title-badge">CHAPTER 03</span><span class="chapter-title-name">边界作用量与边界模</span> {#chapter-3 .chapter-slide .chapter-style-pill}
+
+### 从良定变分原理到边界重参数化动力学
+
+本章首先推导 $\Phi^2K$ 边界项的结构与系数，
+再说明 pure/nearly AdS$_2$ 的边界模，并辨析其与 MMSS Schwarzian 约束的关系。
+
+::: {.notes}
+边界项是本章的主线：先从变分原理和球对称约化解释 GHY 项，再转向边界重参数化。
+:::
+
+## $\Phi^2K$ is fixed by the bulk curvature coupling
+
+Suppose the reduced two-dimensional action contains
+
+$$
+I_{\rm bulk}
+=\frac{1}{16\pi G}
+\int_{\mathcal M}d^2x\,\sqrt{-g}\,
+\Phi^2 R+\cdots.
+$$
+
+Varying $R$ produces an unwanted boundary term containing
+
+$$
+\Phi^2\,n^\mu\nabla_\mu\delta g_{\alpha\beta}.
+$$
+
+The generalized Gibbons--Hawking--York term is therefore
+
+::: {.equation-focus}
+
+$$
+I_{\rm GHY}
+=\frac{1}{8\pi G}
+\int_{\partial\mathcal M}dt\,
+\sqrt{-\gamma}\,\Phi^2K.
+$$
+
+:::
+
+::: {.fragment .fade-up}
+
+**Rule:** the function multiplying $K$ at the boundary is the same
+function multiplying $R$ in the bulk.
+
+:::
+
+::: {.notes}
+The relative factor of two is the standard Einstein--Hilbert/GHY factor:
+a bulk coefficient $1/(16\pi G)$ requires a boundary coefficient
+$1/(8\pi G)$.  The overall sign depends on signature, normal orientation,
+and the convention for $K$.
+
+[Sources] Standard Gibbons--Hawking--York variational principle; spherical reduction of the Einstein--Hilbert action.
+:::
+
+## The boundary term removes normal derivatives of $\delta g$
+
+Without $I_{\rm GHY}$, fixing the induced metric
+
+$$
+\delta\gamma_{tt}=0
+$$
+
+does **not** fix its normal derivative.  The bulk variation still contains
+
+$$
+n\!\cdot\!\nabla\,\delta\gamma_{tt}.
+$$
+
+After adding the GHY term:
+
+::: {.equation-focus}
+
+$$
+\delta I_{\rm on\text{-}shell}
+=
+\int_{\partial\mathcal M}dt
+\left(
+\pi^{tt}\delta\gamma_{tt}
++\pi_\Phi\delta\Phi
+\right).
+$$
+
+:::
+
+Dirichlet data
+
+$$
+\delta\gamma_{tt}=0,
+\qquad
+\delta\Phi=0
+$$
+
+then give a well-posed variational principle.
+
+::: {.notes}
+The GHY term solves the metric second-derivative problem.  It does not by
+itself decide whether the dilaton is Dirichlet, Neumann, or dynamical at
+the boundary; changing that choice may require a Legendre transform or an
+edge-mode completion.
+
+[Sources] Standard variation of a dilaton-curvature action
+$\int\sqrt{-g}\,F(\Phi)R$.
+:::
+
+## $\Phi^2$ is the transverse area in spherical reduction
+
+For a four-dimensional spherically symmetric geometry,
+
+$$
+ds_4^2
+=g_{ab}(x)dx^a dx^b
++\Phi^2(x)d\Omega_2^2.
+$$
+
+On the boundary, the measure and extrinsic curvature decompose as
+
+$$
+\sqrt{|h_4|}
+=\sqrt{|\gamma|}\,
+\Phi^2\sin\theta,
+\qquad
+K_4
+=K_2
++2\,\frac{n\!\cdot\!\partial\Phi}{\Phi}.
+$$
+
+Thus $4\pi\Phi^2$ is the area of the transverse sphere.
+
+The $n\!\cdot\!\partial\Phi$ term cancels the boundary term generated when
+the reduced bulk action is integrated by parts.
+
+::: {.keyline}
+
+After integrating over $S^2$, the surviving geometric term is
+$\sqrt{|\gamma|}\,\Phi^2K_2$.
+
+:::
+
+::: {.notes}
+The angular factor $4\pi$ is conventionally absorbed into the effective
+two-dimensional Newton constant.  If one defines the two-dimensional
+dilaton as $\phi=\Phi^2$, the same term is simply $\int\sqrt{|\gamma|}\,
+\phi K$.
+
+[Sources] Spherical reduction of the four-dimensional Einstein--Hilbert
+and GHY actions.
+:::
+
+## Each factor has a distinct geometric job
+
+| Factor | Meaning | What it controls |
+|---|---|---|
+| $\sqrt{-\gamma}\,dt$ | proper-time measure on a timelike boundary | reparametrization-invariant integration |
+| $\Phi^2$ | transverse area, or the dilaton coupling to $R$ | effective gravitational strength |
+| $K$ | extrinsic curvature of the boundary curve | how the cutoff is embedded in the bulk |
+
+::: {.fragment .fade-up}
+
+For a spacelike boundary, use $\sqrt{\gamma}$; a convention-independent
+notation is $\sqrt{|\gamma|}$.
+
+:::
+
+::: {.keyline}
+
+The overall sign still depends on the outward normal and on whether
+$K=\nabla_\mu n^\mu$ or $K=-\nabla_\mu n^\mu$.
+
+:::
+
+::: {.notes}
+This slide separates the origin of the three factors.  The minus sign
+inside $\sqrt{-\gamma}$ is not an extra dynamical assumption; it only
+reflects that the displayed boundary is timelike.
+
+[Sources] Standard induced-metric and extrinsic-curvature conventions.
+:::
+
+## GHY and counterterms solve different problems
+
+**GHY term**
+
+$$
+I_{\rm GHY}
+\propto
+\int\sqrt{|\gamma|}\,\Phi^2K
+$$
+
+- cancels $n\!\cdot\!\nabla\delta g$;
+- makes Dirichlet variation well posed;
+- is fixed by the bulk $R$ coupling.
+
+## GHY and counterterms solve different problems
+
+**Local counterterm**
+
+$$
+I_{\rm ct}
+\propto
+-\int\sqrt{|\gamma|}\,
+\mathcal W(\Phi)
+$$
+
+- removes cutoff divergences;
+- defines finite on-shell action and charges;
+- depends on asymptotics and renormalization scheme.
+
+::: {.keyline}
+
+Both live on the boundary, but they are not interchangeable.
+
+:::
+
+::: {.notes}
+The GHY term is required before holographic renormalization.  Counterterms
+are then added to make the regulated on-shell action and canonical data
+finite.
+
+[Sources] Standard gravitational variational principle and holographic
+renormalization.
+:::
+
+## The MMSS boundary coefficient follows the same rule
+
+The MMSS normalization used later in this talk is
+
+$$
+I_{\rm MMSS}
+\supset
+\frac1\kappa
+\int_{\mathcal M}d^2x\sqrt{-g}\,
+\varphi R.
+$$
+
+Therefore the corresponding generalized GHY term is
+
+::: {.equation-focus}
+
+$$
+I_{\rm GHY}^{\rm MMSS}
+=
+\frac{2}{\kappa}
+\int_{\partial\mathcal M}
+\sqrt{|\gamma|}\,
+\varphi K,
+$$
+
+:::
+
+up to the chosen normal-orientation sign.
+
+| Convention | Bulk coupling | Boundary coupling |
+|---|---|---|
+| spherical radius | $\Phi^2R/(16\pi G)$ | $\Phi^2K/(8\pi G)$ |
+| area dilaton $\phi=\Phi^2$ | $\phi R/(16\pi G)$ | $\phi K/(8\pi G)$ |
+| present MMSS normalization | $\varphi R/\kappa$ | $2\varphi K/\kappa$ |
+
+::: {.notes}
+One should not copy the numerical coefficient of the spherical-reduction
+formula directly into MMSS.  First read off the function and normalization
+multiplying $R$ in the bulk, then double that coefficient in the GHY term.
+Additional counterterms are still required for a finite asymptotic action.
+
+[Sources] projectiveMemory2D.tex, MMSS action and boundary-action research
+notes; generalized dilaton-gravity GHY prescription.
+:::
+
+## pure AdS$_2$ 的边界零模是 $\mathrm{Diff}/SL(2,\mathbb R)$
+
+AdS$_2$ 等距变换在 Poincaré 边界上表现为 Möbius 变换：
+
+$$
+t(u)\longrightarrow
+\widetilde t(u)=\frac{a\,t(u)+b}{c\,t(u)+d},
+\qquad ad-bc=1.
+$$
+
+它只把整个截断区域作刚性等距移动，因此不产生新物理：
+
+::: {.equation-focus}
+
+$$
+\text{边界模式空间}
+=\frac{\mathrm{Diff}}{SL(2,\mathbb R)}.
+$$
+
+:::
+
+pure AdS$_2$ 的 Einstein 项是拓扑项；由 Gauss--Bonnet 定理，不同 $t(u)$ 具有相同作用量，所以它们是严格零模。
+
+::: {.notes}
+这就是“完整重参数化对称性被 AdS2 背景自发破缺到 SL(2,R)”的几何实现。论文把这些欧氏零模称为 boundary gravitons 或 Goldstone-like modes。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 2.2, Eqs. (2.5)--(2.6).
+:::
+
+## nearly AdS$_2$ 用 Schwarzian 提升这些零模
+
+加入 JT dilaton，并固定
+
+$$
+\phi_b=\frac{\phi_r}{\epsilon},
+$$
+
+原来无作用量的 $t(u)$ 获得显式破缺项
+
+::: {.equation-focus}
+
+$$
+I[t]=-\frac{\phi_r}{8\pi G}
+\int du\,\operatorname{Sch}(t,u),
+$$
+
+$$
+\operatorname{Sch}(t,u)
+=\frac{t'''}{t'}-\frac32\left(\frac{t''}{t'}\right)^2.
+$$
+
+:::
+
+有限温鞍点来自边界圆与实线的映射：
+
+$$
+t(u)=\tan\frac{\pi u}{\beta},
+\qquad
+\operatorname{Sch}(t,u)=\frac{2\pi^2}{\beta^2}.
+$$
+
+::: {.notes}
+pure AdS2 中 t(u) 是严格零模；nearly AdS2/JT 中 dilaton 边界条件显式破缺重参数化对称性，Schwarzian 才成为动力学作用量。后续 MMSS 中的 Schwarzian则来自精确 bulk chiral constraint，来源不同。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Sec. 3, Eqs. (3.8)--(3.17).
+:::
+
+## 对 MMSS 射影记忆的启示：共享几何语言，不照搬 JT 动力学
+
+:::: {.columns}
+
+::: {.column width="49%"}
+
+**可以直接借用**
+
+- 常曲率二维几何的坐标 patches
+- $PSL(2,\mathbb R)$ 的 Möbius 作用
+- elliptic/parabolic/hyperbolic 共轭分类
+- embedding 与 projective frame 语言
+
+:::
+
+::: {.column width="51%"}
+
+**不能未经推导照搬**
+
+- JT 固定-dilaton 边界条件
+- Schwarzian 边界 pseudo-Goldstone 作用量
+- JT 黑洞质量、熵和热力学公式
+- JT 的边界相空间与量子测度
+
+:::
+
+::::
+
+::: {.keyline}
+
+MMSS 的 Schwarzian 是 bulk chiral constraint；JT 的 Schwarzian是边界重参数化有效作用量。
+
+:::
+
+::: {.notes}
+这页把背景材料接回本报告。两套理论共享 PSL(2,R) 射影结构，但 Schwarzian 的动力学来源、边界变分问题和物理可观测量必须分别推导。
+
+[Sources] Maldacena, Stanford and Yang, arXiv:1606.01857, Secs. 2--3; projectiveMemory2D.tex, Secs. 2--3.
+:::
+
+## <span class="chapter-title-badge">CHAPTER 04</span><span class="chapter-title-name">MMSS 的精确射影记忆</span> {#chapter-4 .chapter-slide .chapter-style-pill}
+
+### 非线性引力约束如何化为可精确求解的散射问题？
+
+利用 Schwarzian 线性化，把局域物质脉冲编码为
+$PSL(2,\mathbb R)$ 转移矩阵，并由矩阵迹区分三种记忆类型。
+
+::: {.notes}
+本章进入论文的核心精确解：场方程、Schwarzian、线性散射、转移矩阵和单脉冲相图。
+:::
+
+## The constant-potential sector becomes integrable {auto-animate=true}
+
+The MMSS action is
+
+$$
+S=\frac1\kappa\int d^2x\sqrt{-g}\left[
+-\frac12(\nabla\varphi)^2+\varphi R
++\kappa\mathcal L_m\right],
+\qquad
+\mathcal L_m=-\frac12(\nabla\phi)^2-V(\phi).
+$$
+
+After conformal gauge and the residual-gauge choice $\varphi=2A$:
+
+::: {.fragment}
+
+$$
+V(\phi)=V_0
+\quad\Longrightarrow\quad
+\partial_+\partial_-A=\lambda e^{2A},
+\qquad
+\partial_+\partial_-\phi=0,
+\qquad
+\lambda=\frac{\kappa V_0}{8}.
+$$
+
+:::
+
+::: {.notes}
+Emphasize that this is the nonzero constant-potential sector. The scalar is free and chiral, while the metric has constant curvature R=8 lambda.
+
+[Sources] projectiveMemory2D.tex, Secs. 2.1--2.4.
+:::
+
+## The constraints are two sourced Schwarzians {auto-animate=true}
+
+The general local Liouville solution is
+
+$$
+e^{2A(x^+,x^-)}
+=\frac1\lambda\,
+\frac{F'(x^+)G'(x^-)}{[1-F(x^+)G(x^-)]^2}.
+$$
+
+With $\phi=f(x^+)+g(x^-)$, the remaining constraints become
+
+::: {.equation-focus}
+
+$$
+\{F,x^+\}=-\frac\kappa2[f'(x^+)]^2,
+\qquad
+\{G,x^-\}=-\frac\kappa2[g'(x^-)]^2.
+$$
+
+:::
+
+::: {.fragment .fade-up}
+
+The local curvature is fixed by $V_0$; the pulse is stored in the **chiral integration data** $F$ and $G$.
+
+:::
+
+::: {.notes}
+The Schwarzian derivative is {F,x}=F'''/F' - 3(F''/F')^2/2. This is where projective geometry enters exactly, not as an effective boundary ansatz.
+
+[Sources] projectiveMemory2D.tex, Eqs. (2.36), (2.40)--(2.42).
+:::
+
+## Three transformations must not be conflated
+
+| Transformation | Acts on | Metric status | Role |
+|---|---|---|---|
+| residual conformal diffeomorphism | $x^\pm$ | same geometry | coordinate gauge |
+| independent Möbius maps | $F$ and $G$ | generally new solution | fixed-source freedom |
+| paired Möbius map | correlated $(F,G)$ | identical metric | Liouville redundancy |
+| common asymptotic frame change | in/out frames | same comparison | $M\mapsto SMS^{-1}$ |
+
+::: {.fragment}
+
+Only the **relative** early--late transformation survives once a comparison prescription is fixed.
+
+:::
+
+::: {.notes}
+This distinction prevents a gauge artifact from being called memory. Independent changes at the two ends change the comparison prescription; a common change only conjugates M.
+
+[Sources] projectiveMemory2D.tex, Table 1 and surrounding discussion.
+:::
+
+## A nonlinear Schwarzian becomes a linear scattering problem
+
+For a purely left-moving pulse, define
+
+$$
+U(x^+)=\frac\kappa4[f'(x^+)]^2\ge 0,
+\qquad
+\{F,x^+\}=-2U(x^+).
+$$
+
+If $\psi_0$ and $\psi_1$ solve
+
+$$
+\psi''-U(x^+)\psi=0,
+$$
+
+then
+
+::: {.equation-focus}
+
+$$
+F=\frac{\psi_1}{\psi_0},
+\qquad
+F'=\frac{W}{\psi_0^2},
+\qquad
+\{F,x^+\}=-2\frac{\psi_0''}{\psi_0}=-2U.
+$$
+
+:::
+
+::: {.notes}
+The basis freedom of the two-dimensional solution space becomes the Möbius freedom of F. The free asymptotic solutions are affine rather than plane waves.
+
+[Sources] projectiveMemory2D.tex, Sec. 3.2.
+:::
+
+## The transfer matrix is the projective memory
+
+For a short-range source,
+
+$$
+\psi(x^+)\sim C_\pm+D_\pm x^+
+\qquad (x^+\to\pm\infty),
+$$
+
+and the affine coefficients obey
+
+$$
+\begin{pmatrix}C_+\\D_+\end{pmatrix}
+=M\begin{pmatrix}C_-\\D_-\end{pmatrix},
+\qquad M\in\mathrm{SL}(2,\mathbb R).
+$$
+
+With the incoming calibration $F_{\rm in}=x^+$,
+
+::: {.equation-focus}
+
+$$
+F_{\rm out}(x^+)
+=m_M(x^+)
+=\frac{M_{12}+M_{22}x^+}{M_{11}+M_{21}x^+}.
+$$
+
+:::
+
+**Framed projective memory:** $[M]\in\mathbf{PSL}(2,\mathbb R)$.
+
+::: {.notes}
+The transfer matrix compares two asymptotic affine solution frames. The memory is not the coordinate value of F inside the interaction region.
+
+[Sources] projectiveMemory2D.tex, Sec. 3.3.
+:::
+
+## The trace determines three qualitative memory types
+
+:::: {.columns}
+
+::: {.column width="42%"}
+
+$$
+I_{\rm mem}=\frac14(\operatorname{Tr}M)^2.
+$$
+
+- $I_{\rm mem}<1$: **elliptic**
+- $I_{\rm mem}=1$, $[M]\ne[I]$: **parabolic**
+- $I_{\rm mem}>1$: **hyperbolic**
+
+The types have respectively **0, 1, 2** real fixed directions on $\mathbb{RP}^1$.
+
+:::
+
+::: {.column width="58%"}
+
+![](assets/figures/projective_memory_conjugacy_types_v2.png){fig-alt="Elliptic, parabolic, and hyperbolic actions on affine solution data and the projective line" width="100%"}
+
+:::
+
+::::
+
+::: {.notes}
+Iteration in the figure means aligned repeated scattering cells, not time evolution inside one pulse. Hyperbolic memory does not by itself imply a local dynamical instability.
+
+[Sources] projectiveMemory2D.tex, Secs. 3.3 and 4.6; projective_memory_conjugacy_types_v2.png.
+:::
+
+## A smooth arctangent pulse is exactly solvable
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+$$
+f(x^+)=q\arctan[\mu(x^+-x_0)],
+\qquad
+z=\mu(x^+-x_0),
+$$
+
+$$
+\alpha=\kappa q^2,
+\qquad
+U=\frac{\alpha\mu^2}{4(1+z^2)^2}.
+$$
+
+- $q$: scalar excursion
+- $\mu^{-1}$: affine width
+- $x_0$: pulse center
+
+:::
+
+::: {.column width="52%"}
+
+![](assets/figures/FG_combined_two_panel.png){fig-alt="Exact sourced projective coordinate for representative pulse strengths" width="100%"}
+
+<div class="figure-caption">Poles are changes of affine chart on $\mathbb{RP}^1$, not geometric singularities.</div>
+
+:::
+
+::::
+
+::: {.notes}
+The source falls as |z|^{-4}, so the affine scattering data are well defined. The dimensionless conjugacy type depends on alpha, while the integrated affine energy also depends on mu.
+
+[Sources] projectiveMemory2D.tex, Secs. 4.1--4.3; FG_combined_two_panel.png.
+:::
+
+## Compactification turns the pulse into an oscillator
+
+Use
+
+$$
+\theta=\arctan z,
+\qquad
+\psi(z)=\sqrt{1+z^2}\,y(\theta),
+\qquad
+-\frac\pi2<\theta<\frac\pi2.
+$$
+
+Then
+
+::: {.equation-focus}
+
+$$
+y''(\theta)+\omega^2y(\theta)=0,
+\qquad
+\omega^2=1-\frac\alpha4
+=1-\frac{\kappa(\Delta\phi)^2}{4\pi^2}.
+$$
+
+:::
+
+::: {.fragment}
+
+$$
+\begin{array}{ccl}
+\omega^2>0 &\Rightarrow& \text{oscillator},\\
+\omega^2=0 &\Rightarrow& \text{marginal mode},\\
+\omega^2<0 &\Rightarrow& \text{inverted oscillator}.
+\end{array}
+$$
+
+:::
+
+::: {.notes}
+The pulse maps the full affine line to an angular interval of length pi. The critical scalar excursion is |Delta phi|=2 pi/sqrt(kappa).
+
+[Sources] projectiveMemory2D.tex, Sec. 4.3.
+:::
+
+## The exact transfer matrix crosses a sharp threshold
+
+:::: {.columns}
+
+::: {.column width="47%"}
+
+$$
+M(\omega)=
+\begin{pmatrix}
+-\cos\pi\omega & -\omega\sin\pi\omega\\
+\omega^{-1}\sin\pi\omega & -\cos\pi\omega
+\end{pmatrix},
+$$
+
+$$
+\operatorname{Tr}M=-2\cos(\pi\omega).
+$$
+
+::: {.fragment .fade-up}
+
+$$
+\boxed{
+\begin{array}{ccl}
+0<\alpha<4 &\Rightarrow& \text{elliptic},\\
+\alpha=4 &\Rightarrow& \text{parabolic},\\
+\alpha>4 &\Rightarrow& \text{hyperbolic}.
+\end{array}}
+$$
+
+:::
+
+:::
+
+::: {.column width="53%"}
+
+![](assets/figures/fig1_single_pulse_phase_diagram.png){fig-alt="Trace diagnostic versus pulse strength showing elliptic, parabolic, and hyperbolic regimes" width="92%"}
+
+:::
+
+::::
+
+::: {.notes}
+At alpha=0 the matrix is the identity, even though the trace diagnostic also equals one. The nontrivial parabolic point is alpha=4.
+
+[Sources] projectiveMemory2D.tex, Sec. 4.4; fig1_single_pulse_phase_diagram.png.
+:::
+
+## <span class="chapter-title-badge">CHAPTER 05</span><span class="chapter-title-name">可观测量与重建</span> {#chapter-5 .chapter-slide .chapter-style-pill}
+
+### 如何把抽象的 Möbius 映射变成可操作的读数？
+
+固定 dilaton 调节面提供固有长度或固有时间比较；
+不动通道、局部倍率与三通道层析共同连接矩阵数据和实验协议。
+
+::: {.notes}
+本章从抽象共轭分类转向操作定义，重点强调局部尺度记忆与有限边界位移是互补读数。
+:::
+
+## Hyperbolic memory selects two invariant channels
+
+For $\alpha>4$, write $\omega=i\nu$, with $\nu=\sqrt{\alpha/4-1}$:
+
+$$
+m_{\rm H}(z)=
+\frac{\cosh(\pi\nu)z-\nu\sinh(\pi\nu)}
+{\cosh(\pi\nu)-\nu^{-1}\sinh(\pi\nu)z}.
+$$
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+**Fixed channels**
+
+$$z_\ast=\pm\nu.$$
+
+:::
+
+::: {.column width="50%"}
+
+**Projective multipliers**
+
+$$m'_{\rm H}(+\nu)=e^{2\pi\nu},
+\qquad
+m'_{\rm H}(-\nu)=e^{-2\pi\nu}.$$
+
+:::
+
+::::
+
+::: {.fragment}
+
+The exponent $\Lambda_{\rm mem}=\pi\nu$ describes **composition of projective maps**, not local-time Lyapunov growth.
+
+:::
+
+::: {.notes}
+The two fixed projective directions are eigenlines of the transfer matrix. Their multipliers are reciprocal by det M=1.
+
+[Sources] projectiveMemory2D.tex, Sec. 4.5.
+:::
+
+## The memory changes the asymptotic boundary relation
+
+Choose the unsourced right-moving representative $G(v)=\sigma v$, where $\sigma=\operatorname{sgn}\lambda$. Then
+
+$$
+e^{2A(z,v)}=
+\frac1{|\lambda|}\frac{F'(z)}{[1-\sigma F(z)v]^2},
+\qquad
+v_\partial(z)=\frac\sigma{F(z)}.
+$$
+
+![](assets/figures/fig4_boundary_memory_curves.png){.centered-figure fig-alt="Compactified outgoing asymptotic boundary curves for identity and three memory types" width="57%"}
+
+::: {.notes}
+The boundary locus is conformal rather than curvature-singular. The incoming relation is sigma/z; the outgoing relation is sigma/m_M(z). The figure uses sigma=+1.
+
+[Sources] projectiveMemory2D.tex, Sec. 5.1; fig4_boundary_memory_curves.png.
+:::
+
+## A fixed-dilaton cutoff turns frame change into a measurement
+
+The ideal boundary has divergent proper intervals. Regulate it geometrically by
+
+$$
+\varphi=\varphi_c,
+\qquad
+\epsilon=e^{-\varphi_c/2}\ll1.
+$$
+
+The finite renormalized interval is
+
+$$
+d\widehat s_F
+=\lim_{\epsilon\to0}\epsilon\,ds_{\rm prop}
+=\frac{\sqrt{F'(z)}}{|F(z)|}|dz|.
+$$
+
+For $F_{\rm in}(z)=z$ and $F_{\rm out}(z)=m(z)$:
+
+::: {.equation-focus}
+
+$$
+\mathcal R_m(z)
+=\frac{d\widehat s_{\rm out}}{d\widehat s_{\rm in}}
+=\frac{|z|\sqrt{m'(z)}}{|m(z)|}.
+$$
+
+:::
+
+<div class="small-note">Proper length for $\lambda>0$; proper time for $\lambda<0$.</div>
+
+::: {.notes}
+Holding a coordinate denominator fixed would be representative-dependent. Fixing the dilaton selects the same geometric cutoff under the paired Liouville redundancy.
+
+[Sources] projectiveMemory2D.tex, Sec. 5.2.
+:::
+
+## The three types have distinct operational signatures
+
+![](assets/figures/projective_memory_observable_signatures.png){.centered-figure fig-alt="Operational signatures of elliptic, parabolic, and hyperbolic memory" width="72%"}
+
+::: {.fragment}
+
+- **Elliptic:** reversible, label-dependent interval distortion
+- **Parabolic:** permanent boundary offset with unchanged local spacing
+- **Hyperbolic:** reciprocal magnification along two invariant channels
+
+:::
+
+::: {.notes}
+For the representative alpha=3, the elliptic map is a two-cycle. At alpha=4, the offset is Delta v=-sigma pi and R=1. At alpha=8, R(+1)=e^pi and R(-1)=e^{-pi}.
+
+[Sources] projectiveMemory2D.tex, Sec. 5.3; projective_memory_observable_signatures.png.
+:::
+
+## <span class="chapter-title-badge">CHAPTER 06 · OPTIONAL</span><span class="chapter-title-name">互动练习与展示组件</span> {#chapter-6 .chapter-slide .chapter-style-pill}
+
+### 用选择题检验“矩阵—边界—探针”之间的联系
+
+本章作为选讲材料：通过逐步显答案的选择题巩固边界实现、
+固定 dilaton 调节器、三通道重建与三种记忆类型。
+
+::: {.notes}
+若报告时间有限，可跳过本章，直接进入多脉冲复合。
+:::
+
+## 从射影散射数据到具体边界几何 {.quiz-slide}
+
+::: {.quiz-question}
+**Q1　为什么已有 $M$ 后还要选择 $G$？**
+:::
+
+::: {.quiz-option}
+**A.** 为了重新定义左手征记忆矩阵 $M$。
+:::
+
+::: {.quiz-option .quiz-correct .fragment .answer-highlight data-fragment-index="1"}
+**B.** 为了把左手征数据 $F$ 嵌入一个具体的 Liouville 体度规。
+:::
+
+::: {.quiz-option}
+**C.** 为了保证关于 $F$ 的 Schwarzian 方程存在解。
+:::
+
+::: {.quiz-explanation .fragment .fade-in data-fragment-index="2"}
+**说明：** $M$ 只编码左手征的渐近射影记忆；给定 $F$ 与无源右手征函数 $G$ 后，才能选定具体 Liouville 度规，并讨论边界轨迹与固有间隔。
+:::
+
+::: {.notes}
+先让听众作答。第一次点击只把 B 变绿；第二次点击显示说明。
+
+[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q1.
+:::
+
+## 从射影散射数据到具体边界几何 {.quiz-slide}
+
+::: {.quiz-question}
+**Q3　$1-\sigma Fv=0$ 处的发散是什么？**
+:::
+
+::: {.quiz-option}
+**A.** 必然是曲率奇点。
+:::
+
+::: {.quiz-option .quiz-correct .fragment .answer-highlight data-fragment-index="1"}
+**B.** 是当前坐标片的共形边界，曲率本身仍可保持有限。
+:::
+
+::: {.quiz-option}
+**C.** 必然是零测地线焦散。
+:::
+
+::: {.quiz-explanation .fragment .fade-in data-fragment-index="2"}
+**说明：** 这里是所选坐标片的共形边界，而非曲率奇点；曲率仍为常数 $R=8\lambda$。没有额外的零测地线丛与聚焦定义，也不能直接称为焦散。
+:::
+
+::: {.notes}
+[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q3.
+:::
+
+## 从射影散射数据到具体边界几何 {.quiz-slide}
+
+::: {.quiz-question}
+**Q6　为何用固定膨胀子而非固定坐标？**
+:::
+
+::: {.quiz-option}
+**A.** 因为膨胀子总等于径向坐标。
+:::
+
+::: {.quiz-option .quiz-correct .fragment .answer-highlight data-fragment-index="1"}
+**B.** 因为膨胀子是标量，其等值面给出较为协变的几何调节面。
+:::
+
+::: {.quiz-option}
+**C.** 因为固定坐标面在所有射影变换下都自动不变。
+:::
+
+::: {.quiz-explanation .fragment .fade-in data-fragment-index="2"}
+**说明：** $\varphi=\varphi_c$ 定义的是标量等值面；固定某个坐标或固定 $1-FG$ 会依赖所选的射影代表。
+:::
+
+::: {.notes}
+[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q6.
+:::
+
+## 固定膨胀子调节曲线与诱导度规 {.quiz-slide}
+
+::: {.quiz-question}
+**Q9　怎样把体度规拉回调节曲线？**
+:::
+
+沿 $v=v_\epsilon(z)$ 有 $\mathrm dv=v_\epsilon'(z)\,\mathrm dz$。
+
+::: {.quiz-option .quiz-correct .fragment .answer-highlight data-fragment-index="1"}
+**A.** $\mathrm ds_{\partial,\epsilon}^2=-\mathrm e^{2A_c}v_\epsilon'(z)\,\mathrm dz^2$。
+:::
+
+::: {.quiz-option}
+**B.** $\mathrm ds_{\partial,\epsilon}^2=-\mathrm e^{2A_c}[v_\epsilon'(z)]^2\,\mathrm dz^2$。
+:::
+
+::: {.quiz-option}
+**C.** $\mathrm ds_{\partial,\epsilon}^2=-\mathrm e^{2A_c}\,\mathrm dz^2$。
+:::
+
+::: {.quiz-explanation .fragment .fade-in data-fragment-index="2"}
+**说明：** 这里只出现一次 $v_\epsilon'$，因为体度规含交叉项 $\mathrm dz\,\mathrm dv$，而不是 $\mathrm dv^2$。
+:::
+
+::: {.notes}
+[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q9.
+:::
+
+## 固定dilaton调节曲线与诱导度规 {.quiz-slide}
+
+::: {.quiz-question}
+**Q11　调节曲线的因果类型是什么？**
+:::
+
+::: {.quiz-option .quiz-correct .fragment .answer-highlight data-fragment-index="1"}
+**A.** $F'>0$ 时，$\lambda>0$ 为空间类，$\lambda<0$ 为时间类。
+:::
+
+::: {.quiz-option}
+**B.** 两个曲率扇区中都必定是时间类。
+:::
+
+::: {.quiz-option}
+**C.** 因果类型只由 $F$ 的数值决定，与 $\lambda$ 无关。
+:::
+
+::: {.quiz-explanation .fragment .fade-in data-fragment-index="2"}
+**说明：** 在号差 $(-,+)$ 且 $F'>0$ 时，诱导度规的符号由 $\sigma=\operatorname{sgn}\lambda$ 决定，因此两个曲率扇区的调节曲线具有不同因果类型。
+:::
+
+::: {.notes}
+[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q11.
+:::
+
+## 重整化间隔与局部尺度记忆 {.quiz-slide}
+
+::: {.quiz-question}
+**Q16　$\mathcal R_m=1$ 是否意味着无记忆？**
+:::
+
+::: {.quiz-option}
+**A.** 是，因为所有可观测量都由 $\mathcal R_m$ 唯一决定。
+:::
+
+::: {.quiz-option .quiz-correct .fragment .answer-highlight data-fragment-index="1"}
+**B.** 否，它只排除局部尺度变化，仍可能存在有限边界位移。
+:::
+
+::: {.quiz-option}
+**C.** 是，但仅限双曲型映射。
+:::
+
+::: {.quiz-explanation .fragment .fade-in data-fragment-index="2"}
+**说明：** $\mathcal R_m=1$ 只表示局部钟尺未改变；边界关系仍可能发生有限平移。抛物型记忆正是典型例子。
+:::
+
+::: {.notes}
+[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q16.
+:::
+
+## 三通道重建与四通道交比检验 {.quiz-slide}
+
+::: {.quiz-question}
+**Q17　确定一般 Möbius 映射至少需要几条通道？**
+:::
+
+::: {.quiz-option}
+**A.** 两条，因为二维矩阵只有两行。
+:::
+
+::: {.quiz-option .quiz-correct .fragment .answer-highlight data-fragment-index="1"}
+**B.** 三条，因为 Möbius 映射只有三个独立射影参数。
+:::
+
+::: {.quiz-option}
+**C.** 四条，因为矩阵写成 $a,b,c,d$ 四个系数。
+:::
+
+::: {.quiz-explanation .fragment .fade-in data-fragment-index="2"}
+**说明：** $a,b,c,d$ 的共同倍数不改变 Möbius 映射，因此只有三个独立参数。一般位置的三组输入—输出读数通常足以重建映射；第四条可用于一致性检验。
+:::
+
+::: {.notes}
+[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q17.
+:::
+
+## 三通道重建与四通道交比检验 {.quiz-slide}
+
+::: {.quiz-question}
+**Q19　全入射／全出射交比能区分三类记忆吗？**
+:::
+
+::: {.quiz-option}
+**A.** 能，三个共轭类型对应三个不同交比。
+:::
+
+::: {.quiz-option .quiz-correct .fragment .answer-highlight data-fragment-index="1"}
+**B.** 不能，因为同一个 Möbius 映射作用于全部四点时保持交比。
+:::
+
+::: {.quiz-option}
+**C.** 只有抛物型不能被区分。
+:::
+
+::: {.quiz-explanation .fragment .fade-in data-fragment-index="2"}
+**说明：** 全入射与全出射交比相等，只能检验四条读数是否服从同一个射影映射；若要保留入—出错配，需要使用混合交比。
+:::
+
+::: {.notes}
+[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q19–Q20.
+:::
+
+## 双曲型的两个不动通道 {.quiz-slide}
+
+::: {.quiz-question}
+**Q24　不动通道上是否必有 $\mathcal R=1$？**
+:::
+
+::: {.quiz-option}
+**A.** 必有，因为 $m(z_*)=z_*$。
+:::
+
+::: {.quiz-option .quiz-correct .fragment .answer-highlight data-fragment-index="1"}
+**B.** 不必；代入不动点后仍剩下 $\sqrt{m'(z_*)}$。
+:::
+
+::: {.quiz-option}
+**C.** 必有，因为所有 Möbius 映射在不动点的导数都等于一。
+:::
+
+::: {.quiz-explanation .fragment .fade-in data-fragment-index="2"}
+**说明：** 不动点只固定中心位置，不固定邻域伸缩率：$\mathcal R_m(z_*)=\sqrt{m'(z_*)}$。双曲型的两条不动通道可呈互逆的放大与压缩。
+:::
+
+::: {.notes}
+[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q24–Q25.
+:::
+
+## 椭圆型、脉冲位置与抛物型 {.quiz-slide}
+
+::: {.quiz-question}
+**Q32　抛物型的主要操作信号是什么？**
+:::
+
+::: {.quiz-option}
+**A.** 两个不动通道附近的互逆指数伸缩。
+:::
+
+::: {.quiz-option .quiz-correct .fragment .answer-highlight data-fragment-index="1"}
+**B.** 局部尺度比可保持为一，但边界零点发生有限平移。
+:::
+
+::: {.quiz-option}
+**C.** 有界的周期性旋转。
+:::
+
+::: {.quiz-explanation .fragment .fade-in data-fragment-index="2"}
+**说明：** 临界映射满足 $\mathcal R_m=1$，却有 $\Delta v_\partial=-\sigma\pi$。因此“局部钟尺不变”和“没有记忆”不是同一件事。
+:::
+
+::: {.notes}
+[Sources] Boundary realization and operational observables——苏格拉底问答归档.md, Q32–Q33.
+:::
+
+## Callout 样式：信息与建议 {.callout-demo}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+::: {.callout-note title="Note · 背景信息"}
+射影记忆保存在早、晚真空区之间的相对 $\mathrm{PSL}(2,\mathbb R)$ 框架中。
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: {.callout-tip title="Tip · 操作建议"}
+先用三条校准通道重建 Möbius 映射，再用第四条通道检验交比一致性。
+:::
+
+:::
+
+::::
+
+::: {.fragment .fade-up}
+<div class="callout-usage">适用场景：<strong>Note</strong> 补充背景；<strong>Tip</strong> 给出方法、捷径或推荐做法。</div>
+:::
+
+::: {.notes}
+本页展示 callout-note 与 callout-tip 的默认外观。
+:::
+
+## Callout 样式：重点与风险 {.callout-demo}
+
+::: {.callout-important title="Important · 重点"}
+$\mathcal R_m=1$ 只排除局部尺度变化，不能单独排除有限边界位移。
+
+$$
+\mathcal R_m(z)=\frac{|z|\sqrt{m'(z)}}{|m(z)|}
+$$
+
+:::
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+::: {.callout-warning title="Warning · 易混淆点"}
+不要把共形因子发散直接解释为曲率奇点。
+
+$$
+\mathcal R_m(z)=\frac{|z|\sqrt{m'(z)}}{|m(z)|}
+$$
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: {.callout-caution title="Caution · 使用限制"}
+共轭类型不能替代共同框架、调节器和通道标定。
+:::
+
+:::
+
+::::
+
+::: {.notes}
+Important 用于必须记住的主结论；Warning 指出常见误区；Caution 强调适用范围或潜在风险。
+:::
+
+## Callout 样式：外观密度 {.callout-demo}
+
+::: {.callout-note appearance="default" title="Default · 完整样式"}
+带有标题区、图标、边框和背景，视觉权重最高，适合页面上的主要提示。
+:::
+
+::: {.callout-tip appearance="simple" title="Simple · 简洁样式"}
+
+保留语义色和基本结构，适合与正文并列的辅助说明。
+
+$$
+\mathcal R_m(z)=\frac{|z|\sqrt{m'(z)}}{|m(z)|}
+$$
+:::
+
+::: {.callout-important appearance="minimal" title="Minimal · 最小样式"}
+视觉装饰最少，适合信息密度较高、又需要轻量强调的页面。
+:::
+
+::: {.notes}
+同一语义类型也可以通过 appearance 属性改变视觉密度：default、simple、minimal。
+:::
+
+## Callout 样式：学术报告组合 {.callout-demo}
+
+:::: {.columns}
+
+::: {.column width="48%"}
+
+::: {.callout-note appearance="simple" title="Definition" icon="false"}
+重整化间隔定义为
+$$
+\mathrm d\widehat s_F
+=\frac{\sqrt{F'(z)}}{|F(z)|}|\mathrm dz|.
+$$
+:::
+
+:::
+
+::: {.column width="52%"}
+
+::: {.callout-tip appearance="simple" title="Interpretation" icon="false"}
+间隔比
+$$
+\mathcal R_m(z)=\frac{|z|\sqrt{m'(z)}}{|m(z)|}
+$$
+测量局部钟尺的放大或压缩。
+:::
+
+:::
+
+::::
+
+::: {.callout-important appearance="minimal" title="Takeaway" icon="false"}
+边界位移与局部尺度变化是互补读数，应同时报告。
+:::
+
+::: {.notes}
+本页展示无图标、双栏和公式混排，适合正式学术报告。可直接复制这些 fenced-div 结构。
+:::
+
+## <span class="chapter-title-badge">CHAPTER 07</span><span class="chapter-title-name">多脉冲、总结与展望</span> {#chapter-7 .chapter-slide .chapter-style-pill}
+
+### 单脉冲记忆如何复合，并产生新的总共轭类型？
+
+有序矩阵乘积使多脉冲记忆具有非交换性；
+紧支撑方形脉冲进一步给出可精确控制的多单元实现。
+
+::: {.notes}
+本章讨论多脉冲推广，并回到开篇问题总结全文。
+:::
+
+## Memory cells compose as an ordered product
+
+For an arbitrary short-range source,
+
+$$
+M[U]=\mathcal P\exp\!\left[
+\int dx^+\,U(x^+)
+\begin{pmatrix}
+-x^+&-(x^+)^2\\1&x^+
+\end{pmatrix}
+\right].
+$$
+
+For separated supports encountered in the order $1,2,\ldots,N$:
+
+::: {.equation-focus}
+
+$$M_{\rm tot}=M_N\cdots M_2M_1.$$
+
+:::
+
+::: {.fragment .fade-up}
+
+Projective memory is therefore **noncommutative** and is not summarized by an additive scalar.
+
+:::
+
+::: {.notes}
+The generators at different affine locations do not commute. The ordering is physical once the incoming affine frame and support ordering are fixed.
+
+[Sources] projectiveMemory2D.tex, Sec. 6.
+:::
+
+## Two elliptic cells can produce hyperbolic total memory
+
+:::: {.columns}
+
+::: {.column width="47%"}
+
+For two identical cells separated by affine distance $L$,
+
+$$
+\operatorname{Tr}M_{\rm tot}
+=2\cos(2\pi\omega)
+-\frac{L^2}{\omega^2}\sin^2(\pi\omega).
+$$
+
+Hence
+
+::: {.equation-focus}
+
+$$
+|L|>2|\omega\cot(\pi\omega)|
+\quad\Longrightarrow\quad
+M_{\rm tot}\ \text{hyperbolic}.
+$$
+
+:::
+
+:::
+
+::: {.column width="53%"}
+
+![](assets/figures/fig5_two_cell_trace_vs_separation.png){fig-alt="Trace of two-cell memory versus separation showing a hyperbolic transition" width="92%"}
+
+:::
+
+::::
+
+::: {.notes}
+This formula is exact for disjoint supports. Unmodified arctangent tails overlap, so exact factorization is supplied by the compact-support construction on the next slide.
+
+[Sources] projectiveMemory2D.tex, Sec. 6; fig5_two_cell_trace_vs_separation.png.
+:::
+
+## Compact square pulses realize exact multi-cell composition
+
+For a centered square cell of width $\ell$, let $r=k\ell$ with
+$k=\sqrt\kappa|A|/2$. Its trace is
+
+$$
+\operatorname{Tr}M_{\rm sq}(r)=2\cosh r-r\sinh r.
+$$
+
+It decreases monotonically and crosses $-2$ once:
+
+$$
+r_{\rm crit}\simeq2.39936.
+$$
+
+::: {.equation-focus}
+
+$$
+\boxed{
+\begin{array}{ccl}
+0<r<r_{\rm crit}&\Rightarrow&\text{elliptic},\\
+r=r_{\rm crit}&\Rightarrow&\text{parabolic},\\
+r>r_{\rm crit}&\Rightarrow&\text{hyperbolic}.
+\end{array}}
+$$
+
+:::
+
+Disjoint square cells compose by an **exact finite ordered product**.
+
+::: {.notes}
+The scalar is continuous and piecewise affine. Its null stress has finite jumps but no delta function. Smooth compact-support approximations converge to the same matrices.
+
+[Sources] projectiveMemory2D.tex, Sec. 6.1.
+:::
+
+## What survives after the pulse?
+
+::: {.keyline}
+
+A localized matter pulse leaves a finite mismatch between asymptotic projective frames, even though the bulk remains locally constant-curvature.
+
+:::
+
+::: {.fragment}
+
+1. The exact field equations reduce to **Liouville + chiral Schwarzian constraints**.
+2. Linear scattering produces a framed memory $[M]\in\mathbf{PSL}(2,\mathbb R)$.
+3. Pulse strength selects **elliptic, parabolic, or hyperbolic** memory.
+4. A fixed-dilaton cutoff converts the map into **boundary and interval observables**.
+5. Multiple cells compose **noncommutatively** and can change the total type.
+
+:::
+
+::: {.notes}
+Close by returning to the opening puzzle: the invariant datum is not local curvature but relative asymptotic integration data. Natural next steps are nonconstant potentials and a full boundary phase-space formulation.
+
+[Sources] projectiveMemory2D.tex, Sec. 7.
+:::
+
+## <span class="chapter-title-badge">BACKUP</span><span class="chapter-title-name">精确公式与代表性映射</span> {#appendix .chapter-slide .chapter-style-pill}
+
+### 用于回答技术细节的补充推导
+
+以下页面保留精确的 sourced projective coordinate，
+以及 elliptic、parabolic、hyperbolic 三类操作映射的代表例。
+
+::: {.notes}
+从这里开始是备份页，不计入主报告叙事。
+:::
+
+## Backup: the exact sourced projective coordinate
+
+Let $\Theta(z)=\arctan z+\pi/2$. With the incoming normalization $F_{\rm in}=z$,
+
+$$
+F(z)=
+\begin{cases}
+-\omega\cot[\omega\Theta(z)], & 0<\alpha<4,\\[4pt]
+-1/\Theta(z), & \alpha=4,\\[4pt]
+-\nu\coth[\nu\Theta(z)], & \alpha>4,
+\end{cases}
+$$
+
+where $\omega=\sqrt{1-\alpha/4}$ and $\nu=\sqrt{\alpha/4-1}$.
+
+::: {.notes}
+Use this backup slide if the audience asks how the three branches appear directly from the Schwarzian equation.
+
+[Sources] projectiveMemory2D.tex, Sec. 4.1.
+:::
+
+## Backup: representative operational maps
+
+| Type | Representative map | Boundary / interval readout |
+|---|---|---|
+| elliptic, $\alpha=3$ | $m_E(z)=-1/(4z)$ | $\mathcal R_E(z)=2|z|$; two-cycle |
+| parabolic, $\alpha=4$ | $m_P(z)=z/(1-\pi z)$ | $\Delta v_\partial=-\sigma\pi$; $\mathcal R_P=1$ |
+| hyperbolic, $\alpha=8$ | $m_H(z)=\dfrac{\cosh\pi\,z-\sinh\pi}{\cosh\pi-\sinh\pi\,z}$ | $\mathcal R_H(\pm1)=e^{\pm\pi}$ |
+
+::: {.notes}
+Iteration refers to repeated aligned cells, not dynamical time evolution within one geometry.
+
+[Sources] projectiveMemory2D.tex, Sec. 5.3 and Table 2.
+:::

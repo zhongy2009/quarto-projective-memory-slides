@@ -1,0 +1,10 @@
+project:
+  type: default
+
+format:
+  revealjs:
+    theme: serif
+    css: slides.css
+
+slide-source-links:
+  show: false

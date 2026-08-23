@@ -1,0 +1,7 @@
+*.html
+*_files/
+.quarto/
+.DS_Store
+*.aux
+*.log
+*.synctex.gz

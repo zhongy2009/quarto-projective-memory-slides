@@ -1,0 +1,494 @@
+/* ============================================================
+   1. 全局配色变量
+   修改这里可以统一调整整套幻灯片的颜色。
+   ============================================================ */
+:root {
+  --pm-ink: #172238;   /* 正文与标题的深色文字 */
+  --pm-muted: #58657a; /* 次要文字、日期、页脚 */
+  --pm-blue: #235789;  /* 主强调色：标题线、粗体、问题 */
+  --pm-cyan: #2a9d8f;  /* 公式强调框背景的基准色 */
+  --pm-gold: #d28b26;  /* 引用框左侧强调色 */
+  --pm-red: #b5443c;   /* 斜体或警示性强调色 */
+  --pm-paper: #ffffff; /* 幻灯片纯白背景 */
+}
+
+/* ============================================================
+   2. Reveal.js 全局排版
+   font-size 是全套幻灯片字号的基准，em 单位均相对它计算。
+   ============================================================ */
+.reveal {
+  color: var(--pm-ink);
+  background-color: var(--pm-paper);
+  font-size: 35px;
+}
+
+/* 所有页面默认左对齐；如需单页居中，可在 QMD 中单独加 class。 */
+.reveal .slides {
+  text-align: left;
+}
+
+/* 每页显式设为白色，并让 padding 与 border 包含在既定尺寸内。 */
+.reveal .slides section {
+  background-color: var(--pm-paper);
+  box-sizing: border-box;
+}
+
+/* 标题统一使用深色，不自动转为大写。 */
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  color: var(--pm-ink);
+  letter-spacing: -0.025em;
+  text-transform: none;
+}
+
+.reveal h2 {
+  border-bottom: 3px solid var(--pm-blue);
+  padding-bottom: 0.18em;
+}
+
+/* ============================================================
+   3. 标题页
+   ============================================================ */
+.reveal #title-slide h1 {
+  font-size: 1.95em;
+  line-height: 1.08;
+}
+
+.reveal #title-slide .subtitle {
+  color: var(--pm-blue);
+  font-size: 1.2em;
+}
+
+.reveal #title-slide .quarto-title-author-name,
+.reveal #title-slide .date {
+  color: var(--pm-muted);
+}
+
+/* 学校名称：margin-top 增大时向下移动，并拉开与作者的距离。 */
+.reveal #title-slide .quarto-title-affiliation {
+  margin-top: 1.5em;
+  margin-bottom: 0;
+}
+
+/* 日期：margin-top 增大时向下移动，并拉开与学校名称的距离。 */
+.reveal #title-slide .date {
+  margin-top: 0.2em;
+}
+
+/* 将单位和日期作为一个整体继续下移；增大 top 可进一步向下。 */
+.reveal #title-slide .quarto-title-affiliation,
+.reveal #title-slide .date {
+  position: relative;
+  top: 1.8em;
+}
+
+/* ============================================================
+   4. 正文强调、引用框与常用版式组件
+   ============================================================ */
+/* Markdown 粗体和斜体分别映射到蓝色、红色强调。 */
+.reveal strong {
+  color: var(--pm-blue);
+}
+
+.reveal em {
+  color: var(--pm-red);
+}
+
+.reveal blockquote {
+  width: 88%;
+  margin: 1.1em auto;
+  padding: 0.5em 0.8em;
+  color: var(--pm-blue);
+  border-left: 7px solid var(--pm-gold);
+  background: rgba(210, 139, 38, 0.08);
+  box-shadow: none;
+}
+
+.reveal .callout {
+  margin: 0.46em 0;
+  font-size: 2.2em;
+  line-height: 1.32;
+}
+
+/*
+  Callout 标题字号：相对于上方 .callout 的整体字号计算。
+  Quarto 主题会用更高优先级的 font-size: inherit 覆盖标题，
+  因此这里需要 !important 才能确保修改生效。
+*/
+.reveal .callout .callout-title {
+  font-size: 1.50em !important;
+}
+
+/*
+  Callout 正文字号：只作用于正文内容，不影响标题。
+  !important 用于覆盖 Quarto 主题中的继承字号规则。
+*/
+.reveal .callout .callout-content {
+  font-size: 1.32em !important;
+}
+
+/* Callout 内的行间数学公式居中；行内公式不受影响。 */
+.reveal .callout .math.display,
+.reveal .callout .MathJax_Display,
+.reveal .callout mjx-container[display="true"] {
+  display: block;
+  width: 100%;
+  margin: 0.35em auto !important;
+  text-align: center !important;
+}
+
+/* Callout 示例页：让两栏中的提示框等宽，并控制标题与正文间距。 */
+.reveal .callout-demo .callout {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.reveal .callout-demo .callout-title-container {
+  font-weight: 600;
+}
+
+.reveal .callout-demo .callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+.reveal .callout-demo .callout-usage {
+  margin-top: 0.55em;
+  padding: 0.38em 0.58em;
+  border-left: 0.16em solid var(--pm-blue);
+  background: rgba(35, 87, 137, 0.055);
+  font-size: 1.3em !important;
+}
+
+/* Quarto columns 两栏之间的水平间距。 */
+.reveal .columns {
+  gap: 2.2rem;
+}
+
+/* 表格字号相对于全局基准字号。 */
+.reveal table {
+  font-size: 1.0em;
+}
+
+.reveal table th {
+  color: var(--pm-blue);
+}
+
+.reveal .small-note {
+  color: var(--pm-muted);
+  font-size: 0.72em;
+}
+
+.reveal .accent {
+  color: var(--pm-red);
+}
+
+/* keyline：用于突出一行核心论点。 */
+.reveal .keyline {
+  color: var(--pm-blue);
+  font-size: 1.18em;
+  line-height: 1.35;
+}
+
+.reveal .equation-focus {
+  margin: 0.42em 0;
+  padding: 0.12em 0.7em;
+  border-radius: 0.18em;
+  background: rgba(42, 157, 143, 0.08);
+}
+
+/* 收紧公式强调框：保留公式字号，只移除段落和 display math 的重复留白。 */
+.reveal .equation-focus > p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.reveal .equation-focus .math.display,
+.reveal .equation-focus .MathJax_Display,
+.reveal .equation-focus mjx-container[display="true"] {
+  margin-top: 0.10em !important;
+  margin-bottom: 0.10em !important;
+}
+
+/* ============================================================
+   5. 图片、图注、页脚与进度条
+   ============================================================ */
+.reveal .figure-caption {
+  color: var(--pm-muted);
+  font-size: 0.60em;
+  text-align: center;
+}
+
+.reveal img.centered-figure {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.reveal .slide-number,
+.reveal .footer {
+  color: var(--pm-muted);
+}
+
+.reveal .footer {
+  font-size: 0.8em;
+}
+
+.reveal .progress {
+  color: var(--pm-blue);
+}
+
+/* ============================================================
+   6. 目录页与章节过渡页
+   采用单栏、低密度排版，为长报告提供清晰的叙事层级。
+   ============================================================ */
+.reveal .agenda-slide ol {
+  margin-top: 0.75em;
+  margin-left: 1.35em;
+  line-height: 1.42;
+}
+
+.reveal .agenda-slide li {
+  margin: 0.20em 0;
+  padding-left: 0.18em;
+}
+
+.reveal .agenda-slide a {
+  color: var(--pm-blue);
+  text-decoration: none;
+}
+
+.reveal .agenda-note {
+  margin-top: 0.85em;
+  padding-top: 0.45em;
+  border-top: 1px solid rgba(35, 87, 137, 0.24);
+  color: var(--pm-muted);
+  font-size: 0.72em;
+}
+
+.reveal .chapter-slide {
+  padding-top: 1.35em !important;
+}
+
+.reveal .chapter-slide h2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.34em;
+  max-width: 82%;
+  margin-top: 0.12em;
+  border-bottom: 0;
+  color: var(--pm-blue);
+  font-size: 1.75em;
+  line-height: 1.08;
+}
+
+.reveal .chapter-slide h3 {
+  max-width: 82%;
+  margin-top: 1.15em;
+  font-size: 1.12em;
+  line-height: 1.25;
+}
+
+.reveal .chapter-slide p {
+  max-width: 78%;
+  color: var(--pm-muted);
+  font-size: 0.92em;
+  line-height: 1.48;
+}
+
+.reveal .chapter-title-badge {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  padding: 0.20em 0.52em;
+  border-radius: 999px;
+  background: rgba(42, 157, 143, 0.10);
+  color: var(--pm-cyan);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.38em;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.35;
+}
+
+.reveal .chapter-title-name {
+  display: block;
+  color: var(--pm-blue);
+}
+
+/* 章节标题备选 B：描边印章。 */
+.reveal .chapter-style-outline .chapter-title-badge {
+  border: 2px solid rgba(35, 87, 137, 0.58);
+  border-radius: 0.22em;
+  background: transparent;
+  color: var(--pm-blue);
+}
+
+/* 章节标题备选 C：左侧导轨，适合更严肃的理论报告。 */
+.reveal .chapter-style-rail h2 {
+  gap: 0.20em;
+  padding-left: 0.42em;
+  border-left: 0.13em solid var(--pm-gold);
+}
+
+.reveal .chapter-style-rail .chapter-title-badge {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pm-gold);
+}
+
+/* 章节标题备选 D：深色编号块，视觉权重最强。 */
+.reveal .chapter-style-block .chapter-title-badge {
+  padding: 0.28em 0.64em;
+  border-radius: 0.12em;
+  background: var(--pm-blue);
+  color: #ffffff;
+}
+
+.reveal .chapter-style-block .chapter-title-name {
+  padding-bottom: 0.18em;
+  border-bottom: 3px solid rgba(42, 157, 143, 0.45);
+}
+
+/* ============================================================
+   写作辅助：当前幻灯片对应的 QMD 源代码链接
+   是否显示由 QMD YAML 中 slide-source-links.show 控制。
+   链接使用绝对定位，不占用幻灯片正文空间；打印/PDF 时自动隐藏。
+   ============================================================ */
+.reveal .slide-source-link {
+  position: absolute;
+  top: 0.35em;
+  right: 0.45em;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  padding: 0.20em 0.42em;
+  border: 1px solid rgba(35, 87, 137, 0.30);
+  border-radius: 0.28em;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pm-blue);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.42em;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.68;
+  transition: opacity 120ms ease, background-color 120ms ease;
+}
+
+.reveal .slide-source-link:hover {
+  background: #ffffff;
+  color: var(--pm-blue);
+  opacity: 1;
+}
+
+.reveal .slide-source-link::before {
+  content: "</>";
+  font-weight: 700;
+}
+
+/* Lua 过滤器写入的行号标记仅供脚本读取，不参与页面布局。 */
+.reveal .slide-source-marker {
+  display: none !important;
+}
+
+@media print {
+  .reveal .slide-source-link {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   6. 反色页面
+   在 QMD 的页面标题后加 {.inverse} 时使用。
+   ============================================================ */
+.reveal .inverse {
+  color: #ffffff;
+}
+
+.reveal .inverse h2,
+.reveal .inverse strong {
+  color: #ffffff;
+}
+
+.reveal .inverse h2 {
+  border-bottom-color: rgba(255,255,255,0.65);
+}
+
+/* ============================================================
+   7. 苏格拉底问答页
+   交互顺序：选项初始全部可见 → 第一次点击高亮正确答案
+             → 第二次点击淡入说明。
+   ============================================================ */
+/* 中文字体优先使用宋体；系统缺失时依次回退。 */
+.reveal .quiz-slide {
+  font-family: "Songti SC", "Noto Serif CJK SC", "STSong", serif;
+}
+
+/* 问答页的小节标题。长标题可在这里继续缩小字号。 */
+.reveal .quiz-slide h2 {
+  font-size: 1.6em;
+  margin-bottom: 0.68em;
+}
+
+/* 题干样式。 */
+.reveal .quiz-question {
+  color: var(--pm-blue);
+  font-size: 1.4em;
+  line-height: 2.35;
+  margin: 0.12em 0 0.48em;
+}
+
+/* 所有选项的默认卡片样式。 */
+.reveal .quiz-option {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.20em 0;
+  padding: 0.24em 0.52em;
+  border-left: 0.16em solid #c8c2b7;
+  border-radius: 0.10em;
+  background: rgba(255, 255, 255, 0.58);
+  font-size: 0.88em;
+  line-height: 1.30;
+}
+
+/* 清除 Quarto 在 div 内自动生成的段落边距，保证选项紧凑。 */
+.reveal .quiz-option p,
+.reveal .quiz-explanation p {
+  margin: 0;
+}
+
+/*
+  Reveal.js 默认会把 fragment 隐藏。
+  正确选项必须在作答前可见，因此强制保留可见性与不透明度；
+  点击前仍使用普通选项颜色。
+*/
+.reveal .fragment.answer-highlight {
+  visibility: inherit !important;
+  opacity: 1 !important;
+  color: inherit;
+}
+
+/*
+  第一次点击后的正确答案样式：只改变文字颜色、边框和背景阴影，
+  不改变字体粗细，避免页面在点击时发生字宽或换行变化。
+*/
+.reveal .fragment.answer-highlight.visible {
+  color: #176b36;
+  border-left-color: #23964b;
+  background: rgba(46, 160, 83, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(35, 150, 75, 0.18);
+}
+
+/* 第二次点击淡入的答案说明框；出现顺序由 QMD 中 fragment-index 控制。 */
+.reveal .quiz-explanation {
+  margin-top: 0.46em;
+  padding: 0.38em 0.58em;
+  border-radius: 0.14em;
+  background: rgba(35, 87, 137, 0.075);
+  color: #343434;
+  font-size: 0.88em;
+  line-height: 1.34;
+}
